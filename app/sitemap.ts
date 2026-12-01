@@ -11,7 +11,6 @@ function staticRoute(
 ): MetadataRoute.Sitemap[number] {
   return {
     url: path === '/' ? baseUrl : `${baseUrl}${path}`,
-    lastModified: new Date(),
     changeFrequency,
     priority,
   }
