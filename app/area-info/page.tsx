@@ -2,24 +2,24 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { MARKET_SNAPSHOT } from '@/lib/market-data'
-import { buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
 import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
-  title: 'Area Information | Neighborhood Highlights',
+  title: seoAbsoluteTitle('Silverstone Ranch Area Info | Centennial Hills 89131'),
   description:
-    'Navigate Silverstone Ranch, Tule Springs, and Centennial Hills—commute times, amenities, schools, and recreation with insights from Dr. Jan Duffy REALTOR®.',
+    'Silverstone Ranch area information for Las Vegas 89131—commute times, Centennial Hills shopping, parks, and nearby services with notes from Dr. Jan Duffy.',
   alternates: {
     canonical: '/area-info',
   },
   openGraph: withShareImage(
     {
-      title: buildPageTitle('Area Information | Neighborhood Highlights'),
+      title: 'Silverstone Ranch Area Info | Centennial Hills 89131',
       description:
-        'Explore commute options, dining, recreation, and educational resources surrounding Silverstone Ranch in Centennial Hills.',
+        'Where Silverstone Ranch sits in Las Vegas: drive times, shopping, parks, and daily-life context for 89131 buyers.',
       url: `${CONTACT_INFO.website.base}/area-info`,
       type: 'website',
     },
@@ -171,7 +171,9 @@ export default function AreaInfoPage() {
       <div className="mx-auto max-w-5xl">
         <div className="text-center mb-12">
           <p className="text-sm font-semibold uppercase tracking-widest text-blue-700 mb-3">Centennial Hills Orientation · Updated June 2026</p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Silverstone Ranch Area Information</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+            Silverstone Ranch Area Info — Centennial Hills 89131
+          </h1>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Understand the broader Centennial Hills ecosystem that surrounds Silverstone Ranch. From transit access and
             retail to healthcare, schools, and recreation, this guide reveals how residents mix luxury living with daily

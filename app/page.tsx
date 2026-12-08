@@ -468,7 +468,7 @@ export default async function HomePage() {
                 <p className="text-sm text-slate-700 leading-relaxed">
                   Gated enclave with controlled access. Full community hub:{' '}
                   <Link href="/silverstone-ranch" className="text-blue-700 underline">
-                    Silverstone Ranch guide
+                    Silverstone Ranch Las Vegas community guide
                   </Link>
                   .
                 </p>

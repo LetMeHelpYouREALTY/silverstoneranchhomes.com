@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
@@ -13,9 +13,11 @@ const path = '/market-insights'
 const canonicalUrl = `${CONTACT_INFO.website.base}${path}`
 
 export const metadata: Metadata = {
-  title: `Silverstone Ranch Market Report | ${MARKET_SNAPSHOT.reportMonth} · 89131`,
+  title: seoAbsoluteTitle(
+    `Silverstone Ranch Market Report ${MARKET_SNAPSHOT.reportMonthShort} | ${MARKET_SNAPSHOT.medianPriceShort} Median`,
+  ),
   description:
-    `Silverstone Ranch (89131) housing report for ${MARKET_SNAPSHOT.reportMonth}: ${MARKET_SNAPSHOT.medianPrice} median sold, ${MARKET_SNAPSHOT.daysOnMarket} median DOM, ${MARKET_SNAPSHOT.windowLabel}, from ${CONTACT_INFO.agentName}.`,
+    `Silverstone Ranch Las Vegas (89131) market report for ${MARKET_SNAPSHOT.reportMonth}: ${MARKET_SNAPSHOT.medianPrice} median sold, ${MARKET_SNAPSHOT.daysOnMarket} DOM, ${MARKET_SNAPSHOT.windowLabel}—from ${CONTACT_INFO.agentName}.`,
   keywords: [
     'Silverstone Ranch market report',
     'Silverstone Ranch real estate trends 2026',
@@ -28,9 +30,9 @@ export const metadata: Metadata = {
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle(`Market Insights | ${MARKET_SNAPSHOT.reportMonth} Housing Trends`),
+    title: `Silverstone Ranch Market Report ${MARKET_SNAPSHOT.reportMonthShort} | ${MARKET_SNAPSHOT.medianPriceShort} Median`,
     description:
-      `${MARKET_SNAPSHOT.reportMonth} Silverstone Ranch real estate report: ${MARKET_SNAPSHOT.medianPrice} median sold, ${MARKET_SNAPSHOT.daysOnMarket} median DOM, and guidance from Dr. Jan Duffy REALTOR®.`,
+      `${MARKET_SNAPSHOT.reportMonth} Silverstone Ranch real estate data: ${MARKET_SNAPSHOT.medianPrice} median sold, ${MARKET_SNAPSHOT.daysOnMarket} DOM, and comps guidance from Dr. Jan Duffy.`,
     url: canonicalUrl,
     type: 'article',
   },

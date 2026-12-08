@@ -2,24 +2,24 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { MARKET_SNAPSHOT } from '@/lib/market-data'
-import { buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
 import { SectionHeading } from '@/components/SectionHeading'
 import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
-  title: 'Community Description | Lifestyle Overview',
+  title: seoAbsoluteTitle('Silverstone Ranch Overview | Architecture & Lifestyle'),
   description:
-    'Dive into Silverstone Ranch community highlights—architecture, amenities, schools, and lifestyle perks curated by Dr. Jan Duffy REALTOR®.',
+    'Silverstone Ranch community overview for Las Vegas 89131—architecture, amenities, schools by zoning, and daily living details from Dr. Jan Duffy REALTOR®.',
   alternates: {
     canonical: '/description',
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Community Description | Lifestyle Overview'),
+    title: 'Silverstone Ranch Overview | Architecture & Lifestyle',
     description:
-      'Learn about Silverstone Ranch architecture, amenities, schools, and lifestyle experiences with guidance from Dr. Jan Duffy.',
+      'What living in Silverstone Ranch looks like: elevations, amenities, commute context, and buyer notes from Dr. Jan Duffy.',
     url: `${CONTACT_INFO.website.base}/description`,
     type: 'website',
   },
@@ -54,9 +54,9 @@ export default function DescriptionPage() {
   const path = '/description'
   const pageSchema = buildWebPageSchema({
     path,
-    name: 'Silverstone Ranch Community Overview',
+    name: 'Silverstone Ranch Overview — Architecture & Lifestyle',
     description:
-      'Comprehensive overview of Silverstone Ranch architecture, amenities, schools, and lifestyle experiences curated for buyers and sellers.',
+      'Silverstone Ranch community overview for Las Vegas 89131: architecture, amenities, schools by zoning, and lifestyle context for buyers and sellers.',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Community Description', path },
@@ -78,10 +78,12 @@ export default function DescriptionPage() {
           <div className="inline-block px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
             Community Overview
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Silverstone Ranch Community Overview</h1>
-          <p className="text-lg text-gray-600">
-            Explore guard-gated neighborhoods, architectural character, and lifestyle amenities that define Silverstone Ranch in
-            Northwest Las Vegas.
+          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+            Silverstone Ranch Overview — Architecture & Lifestyle
+          </h1>
+          <p className="speakable-answer text-lg text-gray-600">
+            Silverstone Ranch in Northwest Las Vegas (89131): guard-gated and non-gated enclaves, Mediterranean and desert-modern
+            elevations, parks and trails, and what buyers should verify before they write an offer.
           </p>
         </section>
 

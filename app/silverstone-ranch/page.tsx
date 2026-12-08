@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { SilverstoneListingCards } from '@/components/SilverstoneListingCards'
@@ -121,25 +121,30 @@ const neighborhoodLinks = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Silverstone Ranch Community Guide | Las Vegas 89131',
+  title: seoAbsoluteTitle('Silverstone Ranch Las Vegas | Community Guide 89131'),
   description:
-    'Complete Silverstone Ranch (89131) guide: guard-gated enclaves, HOA fees, schools, amenities, golf course status, and REALTOR® services from Dr. Jan Duffy.',
+    'Silverstone Ranch in Las Vegas NV 89131—eleven enclaves, HOA fees, amenities, golf course status, schools, and homes guidance from Dr. Jan Duffy REALTOR®.',
   alternates: {
     canonical: '/silverstone-ranch',
   },
   openGraph: withShareImage(
     {
-      title: buildPageTitle('Community Guide | Neighborhood Overview'),
+      title: 'Silverstone Ranch Las Vegas | Community Guide 89131',
       description:
-        'Explore Silverstone Ranch neighborhoods, HOA structure, amenity highlights, and lifestyle insights in Northwest Las Vegas.',
+        'What is Silverstone Ranch in Las Vegas? Enclaves, HOA dues, amenities, golf status, and buyer guidance from Dr. Jan Duffy.',
       url: `${CONTACT_INFO.website.base}/silverstone-ranch`,
       type: 'website',
     },
-    'Silverstone Ranch Community Guide',
+    'Silverstone Ranch Las Vegas community guide',
   ),
 }
 
 const overviewFaqs = [
+  {
+    question: 'What is Silverstone Ranch in Las Vegas?',
+    answer:
+      'Silverstone Ranch is a master-planned community in Centennial Hills, Las Vegas ZIP 89131, with eleven enclaves (one guard-gated village at The Palms), a master HOA plus sub-associations, parks and trails, and a closed former golf course that still affects disclosures and pricing.',
+  },
   {
     question: 'How many enclaves comprise Silverstone Ranch?',
     answer:
@@ -154,6 +159,11 @@ const overviewFaqs = [
     answer:
       'No active assessments as of June 2026. The course sold at auction May 2025 (~$2.8M). Fairway-adjacent lots may carry a 6–10% valuation discount—Dr. Jan Duffy tracks city filings quarterly.',
   },
+  {
+    question: 'Does Silverstone Ranch offer property management services on this site?',
+    answer:
+      'No. This site is for buying and selling Silverstone Ranch homes with Dr. Jan Duffy REALTOR®—not day-to-day property management. For HOA rules or rental registration questions during a purchase, schedule a consultation and she will point you to the correct association contacts.',
+  },
 ]
 
 export default async function SilverstoneRanchPage() {
@@ -165,9 +175,9 @@ export default async function SilverstoneRanchPage() {
   const path = '/silverstone-ranch'
   const pageSchema = buildWebPageSchema({
     path,
-    name: 'Silverstone Ranch Community Guide',
+    name: 'Silverstone Ranch Las Vegas — Community Guide',
     description:
-      'In-depth Silverstone Ranch community overview covering neighborhoods, HOA structure, amenities, and market insights.',
+      'Silverstone Ranch in Las Vegas 89131: enclaves, HOA structure, amenities, golf course status, schools, and market insights.',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Silverstone Ranch', path },
@@ -197,12 +207,12 @@ export default async function SilverstoneRanchPage() {
               Comprehensive Community Guide · Updated {MARKET_SNAPSHOT.reportMonth}
             </p>
             <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6 leading-tight">
-              Silverstone Ranch Community Hub
+              Silverstone Ranch Las Vegas — Community Guide
             </h1>
-            <p className="text-lg text-slate-700 mb-6">
-              Welcome to the definitive overview of Silverstone Ranch—Centennial Hills&apos; signature master-planned
-              community in ZIP {MARKET_SNAPSHOT.zipCode}. This hub consolidates HOA insights, golf course status, market
-              analytics, school assignments, and concierge REALTOR® services from {CONTACT_INFO.agentName}.
+            <p className="speakable-answer text-lg text-slate-700 mb-6">
+              Silverstone Ranch in Las Vegas (ZIP {MARKET_SNAPSHOT.zipCode}) is Centennial Hills&apos; signature
+              master-planned community. This hub covers enclaves, HOA fees, golf course status, schools, amenities, and
+              REALTOR® help from {CONTACT_INFO.agentName}.
             </p>
             <p className="text-lg text-slate-700 mb-6">
               Eleven enclaves span guard-gated luxury at{' '}

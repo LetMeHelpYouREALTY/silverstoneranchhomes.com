@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Phone, Mail, ExternalLink, Award, Briefcase, Users, Calendar, Newspaper } from 'lucide-react'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import {
   buildAction,
@@ -17,17 +17,17 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
-  title: buildHyperlocalTitle('Silverstone Ranch REALTOR® Profile'),
+  title: seoAbsoluteTitle('Dr. Jan Duffy | Silverstone Ranch REALTOR® Las Vegas'),
   description:
-    `${CONTACT_INFO.agentName} is your Silverstone Ranch (89131) REALTOR®—guard-gated tours, HOA guidance, listing strategy, and concierge buyer/seller representation in Centennial Hills.`,
+    `Meet ${CONTACT_INFO.agentName}, Silverstone Ranch REALTOR® in Las Vegas 89131—guard-gate tours, HOA counsel, listing strategy, and buyer/seller representation. Call ${CONTACT_INFO.phone.display}.`,
   alternates: {
     canonical: '/agent',
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Meet Dr. Jan Duffy | REALTOR®'),
+    title: 'Dr. Jan Duffy | Silverstone Ranch REALTOR® Las Vegas',
     description:
-      'Discover the concierge representation, accolades, and Silverstone Ranch expertise provided by Dr. Jan Duffy REALTOR®.',
+      'Silverstone Ranch specialist REALTOR® for buyers and sellers in Las Vegas 89131—enclave matching, gate logistics, and village comps.',
     url: `${CONTACT_INFO.website.base}/agent`,
     type: 'profile',
   },

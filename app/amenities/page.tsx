@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { HeadingVisual } from '@/components/HeadingVisual'
@@ -196,21 +196,21 @@ const expandedFaqs = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Silverstone Ranch Amenities | Parks & Trails 89131',
+  title: seoAbsoluteTitle('Silverstone Ranch Amenities | Parks, Trails & Recreation'),
   description:
-    'Silverstone Ranch amenities in Las Vegas 89131: six-acre park, tennis, pickleball, trails, HOA programming, and lifestyle resources for buyers from Dr. Jan Duffy.',
+    'Silverstone Ranch amenities in Las Vegas 89131: 6-acre park, tennis, pickleball, trails, HOA events, and what buyers should tour with Dr. Jan Duffy.',
   alternates: {
     canonical: '/amenities',
   },
   openGraph: withShareImage(
     {
-      title: buildPageTitle('Amenities & Lifestyle | Parks, Trails, Clubhouse'),
+      title: 'Silverstone Ranch Amenities | Parks, Trails & Recreation',
       description:
-        'Discover Silverstone Ranch parks, recreation, and HOA programming designed for luxury living in Centennial Hills.',
+        'Parks, courts, trails, and HOA programming inside Silverstone Ranch—see what daily living looks like before you buy.',
       url: `${CONTACT_INFO.website.base}/amenities`,
       type: 'website',
     },
-    'Silverstone Ranch Amenities & Lifestyle',
+    'Silverstone Ranch amenities parks and trails',
   ),
 }
 
@@ -218,9 +218,9 @@ export default function AmenitiesPage() {
   const path = '/amenities'
   const pageSchema = buildWebPageSchema({
     path,
-    name: 'Silverstone Ranch Amenities & Lifestyle',
+    name: 'Silverstone Ranch Amenities — Parks, Trails & Recreation',
     description:
-      'Guide to Silverstone Ranch parks, recreation amenities, and concierge programming for residents and prospective buyers.',
+      'Silverstone Ranch amenities in Las Vegas 89131: parks, tennis, pickleball, trails, and HOA programming for buyers and residents.',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Amenities', path },
@@ -237,13 +237,12 @@ export default function AmenitiesPage() {
         <div className="mx-auto max-w-5xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-blue-700 mb-3">Lifestyle Guide · Updated June 2026</p>
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-            Silverstone Ranch Amenities & Lifestyle
+            Silverstone Ranch Amenities — Parks, Trails & Recreation
           </h1>
-          <p className="text-lg text-gray-700 mb-6">
-            Silverstone Ranch delivers a guarded, resort-inspired experience in Centennial Hills. From a 6-acre central park
-            to miles of walking loops, the community is designed for resort-style recreation and everyday
-            convenience. This guide breaks down the amenity pillars that set Silverstone apart and
-            shows how Dr. Jan Duffy helps buyers experience each feature firsthand.
+          <p className="speakable-answer text-lg text-gray-700 mb-6">
+            Silverstone Ranch amenities in Las Vegas 89131 center on a 6-acre park, lighted tennis and pickleball, miles of
+            trails, and HOA programming across the enclaves. This guide shows what to tour before you buy—and how{' '}
+            {CONTACT_INFO.agentName} schedules gate-cleared walk-throughs.
           </p>
           <p className="text-lg text-gray-700">
             Each sub-association—The Palms, Tuscany, Pinehurst, and Silverlake—connects residents to the master plan’s

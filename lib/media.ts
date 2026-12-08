@@ -426,7 +426,7 @@ const EXACT_ROUTE_HEROES: Record<string, RouteHero> = {
   '/area-info': { mediaId: 'hero-aerial-community', heading: 'Silverstone Ranch area information' },
   '/area-insight': { mediaId: 'hero-aerial-community', heading: 'Silverstone Ranch area guide' },
   '/market-insights': { mediaId: 'hero-home-valuation', heading: 'Silverstone Ranch market insights' },
-  '/silverstone-ranch': { mediaId: 'hero-guard-gated', heading: 'Silverstone Ranch community guide' },
+  '/silverstone-ranch': { mediaId: 'hero-guard-gated', heading: 'Silverstone Ranch Las Vegas community guide' },
   '/resources/las-vegas-hoa/silverstone-ranch': {
     mediaId: 'section-hoa-clubhouse',
     heading: 'Silverstone Ranch HOA guide',

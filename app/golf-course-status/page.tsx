@@ -1,24 +1,24 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
 import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
-  title: 'Golf Course Status & Redevelopment Updates',
+  title: seoAbsoluteTitle('Silverstone Golf Course Las Vegas | Status & Updates'),
   description:
-    'Stay informed on Silverstone Ranch golf course ownership, redevelopment plans, and community landscaping strategies with updates from Dr. Jan Duffy.',
+    'Silverstone Ranch golf course (golf club) in Las Vegas is closed since 2015. May 2025 auction update, redevelopment scenarios, and buyer disclosure guidance from Dr. Jan Duffy.',
   alternates: {
     canonical: '/golf-course-status',
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Golf Course Status & Redevelopment Updates'),
+    title: 'Silverstone Golf Course Las Vegas | Status & Updates',
     description:
-      'Review the latest on Silverstone Ranch golf course auctions, city filings, and landscaping guidance for homeowners.',
+      'Is the Silverstone golf club open? Current status, 2025 auction facts, and how dormant fairways affect home values in Las Vegas 89131.',
     url: `${CONTACT_INFO.website.base}/golf-course-status`,
     type: 'article',
   },
@@ -90,6 +90,11 @@ const scenarios = [
 
 const faqs = [
   {
+    question: 'Is Silverstone Golf Club in Las Vegas open?',
+    answer:
+      'No. Silverstone Golf Club / Silverstone Ranch golf course has been closed since September 2015. The land sold at auction in May 2025 for about $2.8M; as of June 2026 no reopening or redevelopment application has been filed with the City of Las Vegas.',
+  },
+  {
     question: 'Can homeowners force the golf course to reopen?',
     answer:
       'Not directly. The new owner controls the property. Any redevelopment or restoration must comply with city zoning and obtain 75% approval from Silverstone Ranch homeowners per the recorded covenants.',
@@ -97,7 +102,7 @@ const faqs = [
   {
     question: 'Will my property value decline because the course is closed?',
     answer:
-      'Values reflect the current condition—many buyers still value the community for schools, parks, and guard-gated security. However, premiums tied solely to golf frontage are no longer supported until a clear plan emerges.',
+      'Values reflect the current condition—many buyers still weigh schools (by zoning), parks, commute times, and guard-gated access. Premiums tied solely to golf frontage are no longer supported until a clear plan emerges.',
   },
   {
     question: 'Is there an HOA assessment planned to maintain the land?',
@@ -145,7 +150,7 @@ export default function GolfCourseStatusPage() {
   const path = '/golf-course-status'
   const pageSchema = buildWebPageSchema({
     path,
-    name: 'Silverstone Ranch Golf Course Status',
+    name: 'Silverstone Golf Course Las Vegas — Status & Updates',
     description:
       'Latest Silverstone Ranch golf course ownership news, redevelopment timelines, and homeowner guidance.',
     breadcrumb: [
@@ -171,12 +176,12 @@ export default function GolfCourseStatusPage() {
               Updated June 2026
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-              Silverstone Ranch Golf Course Status & Buyer Guidance
+              Silverstone Golf Course Las Vegas — Status & Buyer Guidance
             </h1>
-            <p className="text-lg text-slate-700 leading-relaxed">
-              The Silverstone golf course has been closed since 2015. In May 2025 it changed hands at auction, but no
-              redevelopment plan has been announced. Use this guide to understand the verified history, evaluate realistic
-              scenarios, and incorporate the latest intel into your home valuation, offer strategy, and landscaping plans.
+            <p className="speakable-answer text-lg text-slate-700 leading-relaxed">
+              The Silverstone Ranch golf course (also called Silverstone Golf Club) in Las Vegas has been closed since
+              2015. In May 2025 it sold at auction; no redevelopment plan has been filed. Use this guide for verified
+              history, realistic scenarios, and how dormancy affects valuation, offers, and landscaping.
             </p>
             <p className="text-lg text-slate-700 leading-relaxed">
               Buyers and homeowners alike should assume the course may remain dormant indefinitely while keeping an eye on
