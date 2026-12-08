@@ -4,6 +4,7 @@ import PhotoGallery from '@/components/PhotoGallery'
 import AgentSummaryCard from '@/components/AgentSummaryCard'
 import ScrollToTop from '@/components/ScrollToTop'
 import { VirtualOpenHouseButton } from '@/components/VirtualOpenHouseButton'
+import { RealscoutOfficeListingsWrapper } from '@/components/RealscoutOfficeListingsWrapper'
 import { ServicesLocationConversion } from '@/components/ServicesLocationConversion'
 import { SilverstoneServicesSection } from '@/components/SilverstoneServicesSection'
 import { SilverstoneListingCards } from '@/components/SilverstoneListingCards'
@@ -238,6 +239,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <RealscoutOfficeListingsWrapper force />
 
       <section className="border-b border-stone-300/70 bg-white px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">

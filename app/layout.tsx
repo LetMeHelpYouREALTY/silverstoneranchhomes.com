@@ -186,8 +186,9 @@ export default function RootLayout({
         <Header />
         <GbpLocalBar />
         <RouteHeadingBanner />
-        <main className="min-h-screen">{children}</main>
+        {/* Below route hero on all non-home content pages; homepage mounts its own under the hero. */}
         <RealscoutOfficeListingsWrapper />
+        <main className="min-h-screen">{children}</main>
         <CalendlySchedulingSection />
         <CalendlyBadge />
         <Footer />
