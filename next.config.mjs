@@ -100,6 +100,32 @@ const nextConfig = {
         destination: '/sell-with-agent',
         permanent: true,
       },
+      // GSC Coverage 2026-12-08: common crawl 404s → canonical pages
+      {
+        source: '/index.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/home',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/videos',
+        destination: '/video',
+        permanent: true,
+      },
+      {
+        source: '/tours',
+        destination: '/book-tour',
+        permanent: true,
+      },
+      {
+        source: '/about',
+        destination: '/agent',
+        permanent: true,
+      },
     ]
   },
   async headers() {
@@ -136,7 +162,7 @@ const nextConfig = {
               "img-src https://widgetbe.com https://*.widgetbe.com 'self' data: blob: https:",
               "font-src 'self' data: https://fonts.gstatic.com",
               "connect-src https://widgetbe.com https://*.widgetbe.com 'self' https://em.realscout.com https://www.realscout.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://assets.calendly.com https://calendly.com https://maps.googleapis.com https://imagedelivery.net https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com https://connect.facebook.net https://ad.doubleclick.net https://td.doubleclick.net",
-              "frame-src https://widgetbe.com https://*.widgetbe.com https://calendly.com https://www.google.com https://maps.google.com https://www.google.com/maps https://em.realscout.com https://www.realscout.com",
+              "frame-src https://widgetbe.com https://*.widgetbe.com https://calendly.com https://www.google.com https://maps.google.com https://www.google.com/maps https://em.realscout.com https://www.realscout.com https://www.youtube.com https://youtube.com",
               "media-src 'self' https:",
               "object-src 'none'",
               "base-uri 'self'",

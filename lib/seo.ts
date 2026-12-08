@@ -370,6 +370,13 @@ export function buildArticleSchema({
   }
 }
 
+/**
+ * VideoObject for Google video rich results / indexing.
+ * Google requires contentUrl (direct media file) and/or embedUrl (player URL).
+ * Do not emit this schema without a real on-page player — GSC flags
+ * "Either contentUrl or embedUrl should be specified" and
+ * "Video isn't on a watch page".
+ */
 export function buildVideoObjectSchema({
   path,
   name,
@@ -377,6 +384,7 @@ export function buildVideoObjectSchema({
   thumbnailUrl,
   uploadDate,
   contentUrl,
+  embedUrl,
 }: {
   path: string
   name: string
@@ -384,7 +392,14 @@ export function buildVideoObjectSchema({
   thumbnailUrl: string
   uploadDate: string
   contentUrl?: string
+  embedUrl?: string
 }) {
+  if (!contentUrl && !embedUrl) {
+    throw new Error(
+      'buildVideoObjectSchema requires contentUrl or embedUrl (Google VideoObject requirement)'
+    )
+  }
+
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -394,6 +409,7 @@ export function buildVideoObjectSchema({
     uploadDate,
     url: buildCanonical(path),
     ...(contentUrl ? { contentUrl } : {}),
+    ...(embedUrl ? { embedUrl } : {}),
     publisher: {
       '@type': 'Organization',
       name: CONTACT_INFO.businessName,

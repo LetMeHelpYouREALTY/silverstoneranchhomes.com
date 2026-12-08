@@ -183,12 +183,12 @@ export const PHOTOS_FAQS = [
 export const VIDEO_FAQS = [
   {
     question: 'Are virtual tours available for Silverstone Ranch homes?',
-    answer: `Yes. ${CONTACT_INFO.agentName} coordinates video walk-throughs, drone neighborhood overviews, and live FaceTime tours for buyers relocating to Centennial Hills.`,
+    answer: `Yes. ${CONTACT_INFO.agentName} schedules live FaceTime or Zoom walk-throughs of active Silverstone Ranch listings for buyers relocating to Centennial Hills, then books gated on-site showings.`,
   },
   {
-    question: 'Can I tour Silverstone Ranch amenities on video?',
+    question: 'Can I preview Silverstone Ranch amenities before visiting?',
     answer:
-      'Community park, trail, and enclave drive-through videos help out-of-state buyers compare guard-gated vs non-gated villages before visiting 89131 in person.',
+      'Live virtual tours can include community parks, trails, and enclave drive-throughs so out-of-state buyers compare guard-gated vs non-gated villages before visiting ZIP 89131 in person.',
   },
 ] as const
 
