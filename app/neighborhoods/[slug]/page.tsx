@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildPageTitle, seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { getNeighborhoodContent, NEIGHBORHOOD_SLUGS } from '@/lib/silverstone-neighborhoods'
 import { buildFaqSchema, buildServiceSchema, buildWebPageSchema, buildAction } from '@/lib/seo'
 import { SectionHeading } from '@/components/SectionHeading'
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     openGraph: withShareImage(
       {
-        title: buildPageTitle(content.titleSegment),
+        title: content.h1,
         description: content.metaDescription,
         url: `${CONTACT_INFO.website.base}${path}`,
         type: 'website',

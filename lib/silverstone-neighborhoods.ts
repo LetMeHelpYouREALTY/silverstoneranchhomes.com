@@ -45,7 +45,7 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
     titleSegment: 'Pinehurst Townhomes for Sale',
     metaDescription:
       'Pinehurst townhomes in Silverstone Ranch Las Vegas 89131—gated lock-and-leave villas, HOA maintenance, and tours with Dr. Jan Duffy REALTOR®.',
-    h1: 'Pinehurst Townhomes | Silverstone Ranch Las Vegas',
+    h1: 'Pinehurst Homes | Silverstone Ranch Las Vegas',
     intro:
       'Pinehurst blends lock-and-leave convenience with Silverstone Ranch charm. This gated enclave sits along the former golf corridors in Northwest Las Vegas—ideal for buyers who want low-maintenance living without leaving the master plan.',
     sections: [
@@ -93,7 +93,7 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
     titleSegment: 'The Palms Homes for Sale',
     metaDescription:
       'The Palms homes in Silverstone Ranch Las Vegas 89131—guard-gated estates, larger lots, park access. Buyer and seller help from Dr. Jan Duffy REALTOR®.',
-    h1: 'The Palms Homes | Guard-Gated Silverstone Ranch Las Vegas',
+    h1: 'The Palms Homes | Silverstone Ranch Las Vegas',
     intro:
       'The Palms anchors the Silverstone Ranch guard-gated core with estate-style homes, privacy-oriented landscaping, and a short walk to the community park. It is a strong match for buyers who want presence and curb appeal within the master plan.',
     sections: [
@@ -333,7 +333,7 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
     titleSegment: 'Windermere Townhomes for Sale',
     metaDescription:
       'Windermere townhomes in Silverstone Ranch Las Vegas 89131—gated lock-and-leave living. Confirm 2026 HOA dues; tours with Dr. Jan Duffy REALTOR®.',
-    h1: 'Windermere Townhomes | Silverstone Ranch Las Vegas',
+    h1: 'Windermere Homes | Silverstone Ranch Las Vegas',
     intro:
       'Windermere is a gated townhome enclave within Silverstone Ranch. Note: 2026 HOA dues increases may affect Windermere owners—verify the latest budget before you offer. Compare with Pinehurst for similar lock-and-leave footprints.',
     sections: [
