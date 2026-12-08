@@ -7,20 +7,20 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 text-gray-300">
+    <footer className="bg-ink text-stone-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand & Contact */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-6 group">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform">
+            <Link href="/" className="mb-6 flex items-center gap-2 group">
+              <div className="flex h-10 w-10 items-center justify-center bg-brass transition-transform group-hover:scale-105">
                 <Home className="h-6 w-6 text-white" />
               </div>
               <div>
-                <div className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                <div className="font-display text-2xl font-semibold text-white transition-colors group-hover:text-brass">
                   Silverstone Ranch
                 </div>
-                <div className="text-xs text-gray-400">Homes</div>
+                <div className="text-[11px] uppercase tracking-[0.14em] text-stone-500">Luxury homes · 89131</div>
               </div>
             </Link>
             <p className="text-sm text-gray-400 mb-6 leading-relaxed">
@@ -318,14 +318,14 @@ export default function Footer() {
                 {CONTACT_INFO.languagesOffered.join(', ')}
               </p>
               <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
-                <a href={`tel:${CONTACT_INFO.phone.tel}`} className="text-blue-300 hover:text-white">
+                <a href={`tel:${CONTACT_INFO.phone.tel}`} className="text-brass hover:text-white">
                   Call {CONTACT_INFO.phone.display}
                 </a>
                 <a
                   href={CONTACT_INFO.gbp.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-300 hover:text-white"
+                  className="text-brass hover:text-white"
                 >
                   Directions
                 </a>
@@ -333,7 +333,7 @@ export default function Footer() {
                   href={CONTACT_INFO.gbp.reviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-300 hover:text-white"
+                  className="text-brass hover:text-white"
                 >
                   Google Reviews
                 </a>
@@ -348,7 +348,7 @@ export default function Footer() {
               </div>
               <Link
                 href="/request-info"
-                className="inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-2 text-sm font-semibold text-white shadow hover:bg-blue-800 transition"
+                className="inline-flex items-center gap-2 bg-brass px-5 py-2 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-ink"
               >
                 Let&apos;s talk Silverstone →
               </Link>

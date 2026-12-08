@@ -164,6 +164,23 @@
   max-width: 65ch;
 }
 
+/* Section rhythm for luxury surfaces */
+.luxury-section {
+  @apply border-b border-stone-300/80 px-4 py-16 sm:px-6 lg:px-8;
+}
+
+.luxury-kicker {
+  @apply mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brass;
+}
+
+.luxury-cta {
+  @apply inline-flex items-center justify-center bg-ink px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-sage;
+}
+
+.luxury-cta-secondary {
+  @apply inline-flex items-center justify-center border border-ink px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-white;
+}
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;

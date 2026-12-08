@@ -16,9 +16,21 @@ module.exports = {
       },
       colors: {
         ink: 'var(--ink)',
+        // Keep a full stone scale so text-stone-600 / border-stone-300 work with the luxury palette.
         stone: {
           DEFAULT: 'var(--stone)',
           deep: 'var(--stone-deep)',
+          50: '#f7f8f5',
+          100: '#eceeea',
+          200: '#e4e7e1',
+          300: '#d7dbd4',
+          400: '#b4b9b0',
+          500: '#8b9288',
+          600: '#5c635a',
+          700: '#454b44',
+          800: '#2f332f',
+          900: '#1c1f1c',
+          950: '#141411',
         },
         brass: 'var(--brass)',
         sage: 'var(--sage)',
