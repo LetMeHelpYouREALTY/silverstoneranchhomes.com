@@ -24,8 +24,8 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-sm text-gray-400 mb-6 leading-relaxed">
-              {CONTACT_INFO.businessName}. Premier real estate services in Northwest Las Vegas—Silverstone Ranch, Centennial
-              Hills, Tule Springs, and surrounding communities.
+              {CONTACT_INFO.businessName}. Hyperlocal representation for Silverstone Ranch in ZIP 89131—guard-gated
+              enclaves, village HOA counsel, and golf-course disclosures with {CONTACT_INFO.agentName}.
             </p>
             <div className="space-y-3">
               <a

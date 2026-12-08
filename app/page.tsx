@@ -88,7 +88,8 @@ export default async function HomePage() {
   const pageSchema = buildWebPageSchema({
     path,
     name: CONTACT_INFO.businessName,
-    description: CONTACT_INFO.gbpDescription,
+    description:
+      'Silverstone Ranch luxury real estate in Las Vegas NV 89131—guard-gated enclaves, village HOA counsel, and golf-course disclosures with Dr. Jan Duffy.',
   })
 
   const listingItemList =
@@ -264,7 +265,8 @@ export default async function HomePage() {
               <div>
                 <SectionHeading>Live Silverstone Ranch Listings</SectionHeading>
                 <p className="mt-2 text-slate-700">
-                  {liveCount} active home{liveCount === 1 ? '' : 's'} in ZIP 89131/89143 from Dr. Jan Duffy&apos;s RealScout MLS feed.
+                  {liveCount} active home{liveCount === 1 ? '' : 's'} in Silverstone Ranch (ZIP 89131) from Dr. Jan
+                  Duffy&apos;s RealScout MLS feed.
                 </p>
               </div>
               <Link
@@ -391,8 +393,8 @@ export default async function HomePage() {
                   </Link>
                 </h3>
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  The only guard-gated enclave—estate lots, Mediterranean façades, and 24/7 manned entry. Ideal for luxury
-                  outdoor living.
+                  Guard-gated with estate lots, Mediterranean façades, and 24/7 manned entry—paired with Silverlake as
+                  the community&apos;s gated pair.
                 </p>
               </div>
               <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">

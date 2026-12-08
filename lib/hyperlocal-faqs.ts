@@ -75,7 +75,7 @@ export const CONTACT_FAQS = [
 export const AGENT_FAQS = [
   {
     question: 'Does Dr. Jan Duffy only work in Silverstone Ranch?',
-    answer: `${CONTACT_INFO.agentName} focuses on Silverstone Ranch and Northwest Las Vegas—including Centennial Hills, Tule Springs, Iron Mountain Ranch, and nearby 89131/89143 subdivisions—for hyperlocal buyer and seller representation.`,
+    answer: `${CONTACT_INFO.agentName} focuses this site on Silverstone Ranch in ZIP 89131—guard-gated and non-gated enclaves, HOA stacks, and golf-course disclosures. Centennial Hills appears only as geography and commute context, not as a second primary market.`,
   },
   {
     question: 'What credentials does Dr. Jan Duffy hold?',

@@ -12,7 +12,7 @@ export const SCHEMA_IDS = {
 } as const
 
 /** Silverstone Ranch only — this site's schema areaServed (not the metro-wide contact list). */
-const SILVERSTONE_AREA_SERVED = [
+export const SILVERSTONE_AREA_SERVED = [
   'Silverstone Ranch, Las Vegas, NV 89131',
   'Centennial Hills, Las Vegas, NV 89131',
 ] as const
@@ -619,7 +619,7 @@ export function buildServiceSchema(service: ServiceEntry) {
   const {
     name,
     description,
-    areaServed = CONTACT_INFO.serviceAreas,
+    areaServed = [...SILVERSTONE_AREA_SERVED],
     serviceType,
     actions = [],
     provider,

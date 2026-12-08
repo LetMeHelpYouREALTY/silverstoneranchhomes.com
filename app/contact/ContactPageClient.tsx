@@ -117,9 +117,13 @@ export default function ContactPageClient({ faqs }: ContactPageClientProps) {
                   {CONTACT_INFO.address.display}
                 </a>
                 <p className="text-sm text-gray-600 mt-1">
-                  Serving Northwest Las Vegas—including {CONTACT_INFO.serviceAreas.slice(0, 5).join(', ')}, and{' '}
-                  <Link href="/area-info" className="text-blue-600 hover:text-blue-700 font-medium">
-                    additional communities we cover
+                  Serving Silverstone Ranch in ZIP 89131—see the{' '}
+                  <Link href="/silverstone-ranch" className="text-blue-700 underline font-medium">
+                    community hub
+                  </Link>{' '}
+                  and{' '}
+                  <Link href="/neighborhoods" className="text-blue-700 underline font-medium">
+                    enclave directory
                   </Link>
                   .
                 </p>
