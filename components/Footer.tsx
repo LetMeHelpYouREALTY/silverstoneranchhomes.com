@@ -94,7 +94,7 @@ export default function Footer() {
               </a>
             </div>
             <div className="mt-6">
-              <h4 className="text-xs uppercase tracking-wide text-gray-400 mb-3">Social Profiles</h4>
+              <p className="text-xs uppercase tracking-wide text-gray-400 mb-3">Social Profiles</p>
               <div className="flex items-center gap-3">
                 {CONTACT_INFO.socialProfiles.map((profile) => {
                   const Icon = profile.label === 'LinkedIn' ? Linkedin : Facebook
@@ -270,7 +270,7 @@ export default function Footer() {
               </li>
             </ul>
             <div className="pt-6 border-t border-gray-800">
-              <h4 className="text-white font-semibold text-sm mb-4">Legal</h4>
+              <p className="text-white font-semibold text-sm mb-4">Legal</p>
               <ul className="space-y-2">
                 <li>
                   <Link href="/privacy" className="text-sm text-gray-400 hover:text-white transition-colors">
@@ -348,7 +348,7 @@ export default function Footer() {
               </div>
               <Link
                 href="/request-info"
-                className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-5 py-2 text-sm font-semibold text-white shadow hover:bg-blue-600 transition"
+                className="inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-2 text-sm font-semibold text-white shadow hover:bg-blue-800 transition"
               >
                 Let&apos;s talk Silverstone →
               </Link>

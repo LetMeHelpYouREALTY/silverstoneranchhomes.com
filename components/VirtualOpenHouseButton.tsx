@@ -32,7 +32,7 @@ export function VirtualOpenHouseButton() {
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="px-8 py-4 bg-blue-500 text-white text-lg font-semibold rounded-lg hover:bg-blue-400 transition-all border border-white/30"
+              className="px-8 py-4 bg-blue-700 text-white text-lg font-semibold rounded-lg hover:bg-blue-600 transition-all border border-white/30"
             >
               Open Full Scheduling Calendar
             </button>

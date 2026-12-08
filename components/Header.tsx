@@ -86,8 +86,9 @@ export default function Header() {
         <div className="flex h-20 items-center justify-between">
           {/* Logo/Brand */}
           <div className="flex items-center gap-3">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
+              aria-label="Silverstone Ranch Homes — home"
               className="flex items-center gap-2 group"
             >
               <div className="flex h-10 w-10 items-center justify-center bg-ink transition-transform group-hover:scale-105">

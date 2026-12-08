@@ -105,13 +105,10 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://em.realscout.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://assets.calendly.com" />
         <link rel="dns-prefetch" href="https://assets.calendly.com" />
-        <link rel="preconnect" href="https://calendly.com" />
         <link rel="dns-prefetch" href="https://calendly.com" />
         <link rel="preconnect" href="https://imagedelivery.net" />
         <link rel="dns-prefetch" href="https://imagedelivery.net" />
-        <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
         <SeoJsonLd
           id="global-schema"
           data={[
@@ -129,11 +126,11 @@ export default function RootLayout({
         {/* Defer Google Tag Manager to after page becomes interactive */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script
           id="ga-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -143,11 +140,7 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* Realscout script and styles are now loaded dynamically by the component when in view */}
-        <Script
-          src="https://assets.calendly.com/assets/external/widget.js"
-          strategy="lazyOnload"
-        />
+        {/* Calendly CSS/JS load on demand via lib/calendly-utils (badge, popup, or inline). */}
       </head>
       <body className="font-sans antialiased">
         <Suspense fallback={null}>
@@ -159,9 +152,9 @@ export default function RootLayout({
             <Script
               id="google-tag"
               src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_TAG_ID}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="google-tag-config" strategy="afterInteractive">
+            <Script id="google-tag-config" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
@@ -171,9 +164,9 @@ export default function RootLayout({
             </Script>
           </>
         )}
-{/* Facebook Pixel */}
+        {/* Facebook Pixel — deferred to cut mobile TBT */}
         {process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID && (
-          <Script id="facebook-pixel" strategy="afterInteractive">
+          <Script id="facebook-pixel" strategy="lazyOnload">
             {`
               !function(f,b,e,v,n,t,s)
               {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -196,10 +189,10 @@ export default function RootLayout({
         <CalendlySchedulingSection />
         <CalendlyBadge />
         <Footer />
-        <Script src='/ads-conversions.js' strategy='afterInteractive' />
-      
-        {/* Follow Up Boss pixel (Widget Tracker) */}
-        <Script id="fub-widget-tracker" strategy="afterInteractive">{`
+        <Script src="/ads-conversions.js" strategy="lazyOnload" />
+
+        {/* Follow Up Boss pixel — deferred; iframe title is owned by widgetbe */}
+        <Script id="fub-widget-tracker" strategy="lazyOnload">{`
 if(location.hostname.slice(-11)!==".vercel.app"&&location.hostname!=="localhost"){(function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
 {(w[g].q=w[g].q||[]).push(arguments);}),(w[g].ds=1*new Date());(e="script"),
 (t=d.createElement(e)),(e=d.getElementsByTagName(e)[0]);t.async=1;t.src=i;

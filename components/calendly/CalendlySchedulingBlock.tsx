@@ -29,11 +29,11 @@ export function CalendlySchedulingBlock({
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
           <CalendlyPopupLink
             variant="button"
-            className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+            className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800"
           >
             Schedule time with me
           </CalendlyPopupLink>
-          <CalendlyPopupLink className="text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline">
+          <CalendlyPopupLink className="text-sm font-semibold text-blue-700 underline hover:text-blue-800">
             Open scheduling popup
           </CalendlyPopupLink>
         </div>

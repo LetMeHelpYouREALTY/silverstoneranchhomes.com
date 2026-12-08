@@ -423,7 +423,7 @@ export default async function HomePage() {
                 </h3>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   Gated single-story homes on quarter-acre lots—compare with{' '}
-                  <Link href="/neighborhoods/windermere" className="text-blue-600 hover:underline">
+                  <Link href="/neighborhoods/windermere" className="text-blue-700 underline">
                     Windermere
                   </Link>{' '}
                   townhomes for lock-and-leave options.
@@ -441,15 +441,15 @@ export default async function HomePage() {
                 </h3>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   Non-gated villages at the lowest HOA tier ($200/mo). Also explore{' '}
-                  <Link href="/neighborhoods/clairbrook" className="text-blue-600 hover:underline">
+                  <Link href="/neighborhoods/clairbrook" className="text-blue-700 underline">
                     Clairbrook
                   </Link>
                   ,{' '}
-                  <Link href="/neighborhoods/eastpoint" className="text-blue-600 hover:underline">
+                  <Link href="/neighborhoods/eastpoint" className="text-blue-700 underline">
                     Eastpoint
                   </Link>
                   , and{' '}
-                  <Link href="/neighborhoods/parkfield" className="text-blue-600 hover:underline">
+                  <Link href="/neighborhoods/parkfield" className="text-blue-700 underline">
                     Parkfield
                   </Link>
                   .
@@ -463,7 +463,7 @@ export default async function HomePage() {
                 </h3>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   Gated enclave with controlled access. Full community hub:{' '}
-                  <Link href="/silverstone-ranch" className="text-blue-600 hover:underline">
+                  <Link href="/silverstone-ranch" className="text-blue-700 underline">
                     Silverstone Ranch guide
                   </Link>
                   .
