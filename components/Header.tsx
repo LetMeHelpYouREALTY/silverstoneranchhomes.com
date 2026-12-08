@@ -34,6 +34,7 @@ const navItems: NavItem[] = [
       { label: 'Buyer Checklist', href: '/buyers-checklist', icon: ClipboardCheck },
       { label: 'Area Guide', href: '/area-info', icon: MapPin },
       { label: 'Why Work with a Buyer Agent', href: '/buy-with-agent', icon: UserCheck },
+      { label: 'Silverstone-Only Services', href: '/#guard-gate-showing-desk', icon: Shield },
     ],
   },
   {
@@ -80,7 +81,7 @@ export default function Header() {
   const isActive = (href: string) => pathname === href
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <header className="sticky top-0 z-50 border-b border-stone-300/80 bg-[#f7f8f5]/95 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           {/* Logo/Brand */}
@@ -89,14 +90,16 @@ export default function Header() {
               href="/" 
               className="flex items-center gap-2 group"
             >
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform">
-                <Home className="h-6 w-6 text-white" />
+              <div className="flex h-10 w-10 items-center justify-center bg-ink transition-transform group-hover:scale-105">
+                <Home className="h-5 w-5 text-white" />
               </div>
               <div className="hidden sm:block">
-                <div className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                <div className="font-display text-2xl font-semibold leading-none text-ink transition-colors group-hover:text-brass">
                   Silverstone Ranch
                 </div>
-                <div className="text-xs text-gray-500">{CONTACT_INFO.address.display}</div>
+                <div className="mt-1 text-[11px] uppercase tracking-[0.14em] text-stone-600">
+                  Luxury homes · 89131
+                </div>
               </div>
             </Link>
           </div>

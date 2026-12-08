@@ -65,7 +65,7 @@ export function HeadingVisual({
 }: HeadingVisualProps) {
   const asset = MEDIA_ASSETS[mediaId]
   return (
-    <figure className={cn('overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm', className)}>
+    <figure className={cn('overflow-hidden border border-stone-300/70 bg-stone-100', className)}>
       <MediaImage
         mediaId={mediaId}
         alt={mediaAltForHeading(mediaId, heading)}
@@ -76,7 +76,9 @@ export function HeadingVisual({
         className={imageClassForVariant(variant)}
       />
       {showCaption ? (
-        <figcaption className="px-4 py-3 text-sm text-slate-600">{asset.caption}</figcaption>
+        <figcaption className="border-t border-stone-200 px-4 py-3 text-sm text-stone-600">
+          {asset.caption}
+        </figcaption>
       ) : null}
     </figure>
   )

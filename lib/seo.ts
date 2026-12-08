@@ -1,6 +1,15 @@
 import { CONTACT_INFO } from './contact-info'
 import { absoluteMediaUrl } from './media'
 
+/** Canonical JSON-LD @id anchors (AEO / entity graph). */
+export const SCHEMA_IDS = {
+  website: `${CONTACT_INFO.website.base}/#website`,
+  organization: `${CONTACT_INFO.website.base}/#organization`,
+  business: `${CONTACT_INFO.website.base}/#business`,
+  agent: `${CONTACT_INFO.website.base}/#agent`,
+  person: `${CONTACT_INFO.website.base}/#person`,
+} as const
+
 type BreadcrumbItem = {
   name: string
   path: string
@@ -142,6 +151,7 @@ export function buildOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': SCHEMA_IDS.organization,
     name: CONTACT_INFO.businessName,
     url: CONTACT_INFO.website.url,
     foundingDate: CONTACT_INFO.foundingDate,
@@ -156,7 +166,7 @@ export function buildOrganizationSchema() {
         '@type': 'ContactPoint',
         telephone: CONTACT_INFO.phone.international,
         contactType: 'customer service',
-        areaServed: CONTACT_INFO.serviceAreas,
+        areaServed: ['Silverstone Ranch, Las Vegas, NV 89131', ...CONTACT_INFO.serviceAreas],
         availableLanguage: CONTACT_INFO.languagesOffered,
       },
     ],
@@ -164,7 +174,7 @@ export function buildOrganizationSchema() {
 }
 
 /** Canonical JSON-LD @id for the site's single RealEstateAgent entity (Dr. Jan Duffy). */
-export const REAL_ESTATE_AGENT_SCHEMA_ID = `${CONTACT_INFO.website.url}#real-estate-agent`
+export const REAL_ESTATE_AGENT_SCHEMA_ID = SCHEMA_IDS.agent
 
 export function buildRealEstateAgentRef() {
   return { '@id': REAL_ESTATE_AGENT_SCHEMA_ID }
@@ -215,18 +225,20 @@ export function buildRealEstateAgentSchema() {
     knowsAbout: [
       'Silverstone Ranch buyer representation',
       'Silverstone Ranch seller representation',
-      'Guard-gated HOA navigation',
-      'Centennial Hills market analytics',
-      'Silverstone Ranch real estate',
-      'Guard-gated communities',
-      'Northwest Las Vegas relocation',
-      'HOA resale packages',
+      'Silverstone Ranch guard-gate showing logistics',
+      'Silverstone Ranch enclave matching',
+      'Silverstone Ranch golf course disclosures',
+      'Silverstone Ranch HOA and ARC packet review',
+      'Silverstone Ranch fairway lot pricing',
+      '89131 relocation virtual tours',
     ],
     worksFor: {
       '@type': 'Organization',
+      '@id': SCHEMA_IDS.organization,
       name: CONTACT_INFO.brokerage,
       url: CONTACT_INFO.website.url,
     },
+    subjectOf: { '@id': SCHEMA_IDS.person },
     sameAs: [
       ...CONTACT_INFO.socialProfiles.map((profile) => profile.url),
       CONTACT_INFO.gbp.mapsSearchUrl,
@@ -256,14 +268,22 @@ export function buildWebSiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': SCHEMA_IDS.website,
     name: CONTACT_INFO.businessName,
     url: CONTACT_INFO.website.url,
     inLanguage: 'en-US',
-    publisher: {
-      '@type': 'Organization',
-      name: CONTACT_INFO.businessName,
-      url: CONTACT_INFO.website.url,
+    about: {
+      '@type': 'Place',
+      name: 'Silverstone Ranch',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Las Vegas',
+        addressRegion: 'NV',
+        postalCode: '89131',
+        addressCountry: 'US',
+      },
     },
+    publisher: { '@id': SCHEMA_IDS.organization },
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -272,6 +292,60 @@ export function buildWebSiteSchema() {
       },
       'query-input': 'required name=search_term_string',
     },
+  }
+}
+
+/** Person node for Dr. Jan Duffy (entity graph companion to RealEstateAgent). */
+export function buildPersonSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': SCHEMA_IDS.person,
+    name: CONTACT_INFO.agentName,
+    jobTitle: 'REALTOR®',
+    url: buildCanonical('/agent'),
+    email: CONTACT_INFO.email,
+    telephone: CONTACT_INFO.phone.display,
+    worksFor: { '@id': SCHEMA_IDS.organization },
+    affiliation: { '@id': SCHEMA_IDS.agent },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: CONTACT_INFO.address.street,
+      addressLocality: CONTACT_INFO.address.city,
+      addressRegion: CONTACT_INFO.address.state,
+      postalCode: CONTACT_INFO.address.postalCode,
+      addressCountry: CONTACT_INFO.address.country,
+    },
+    sameAs: CONTACT_INFO.socialProfiles.map((profile) => profile.url),
+  }
+}
+
+/** LocalBusiness alias @id for GBP-aligned business entity. */
+export function buildBusinessEntitySchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['RealEstateAgent', 'LocalBusiness'],
+    '@id': SCHEMA_IDS.business,
+    name: CONTACT_INFO.businessName,
+    url: CONTACT_INFO.website.url,
+    telephone: CONTACT_INFO.phone.display,
+    email: CONTACT_INFO.email,
+    image: absoluteMediaUrl('hero-guard-gated'),
+    hasMap: CONTACT_INFO.gbp.mapsUri,
+    identifier: CONTACT_INFO.gbp.placeId,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: CONTACT_INFO.address.street,
+      addressLocality: CONTACT_INFO.address.city,
+      addressRegion: CONTACT_INFO.address.state,
+      postalCode: CONTACT_INFO.address.postalCode,
+      addressCountry: CONTACT_INFO.address.country,
+    },
+    geo: buildGeoCoordinates(),
+    openingHoursSpecification: buildOpeningHoursSpecification(),
+    areaServed: 'Silverstone Ranch, Las Vegas, NV 89131',
+    employee: { '@id': SCHEMA_IDS.person },
+    parentOrganization: { '@id': SCHEMA_IDS.organization },
   }
 }
 

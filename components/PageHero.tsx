@@ -22,19 +22,31 @@ export function PageHero({
   return (
     <header
       className={cn(
-        'mb-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center',
+        'mb-12 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end',
         align === 'center' && 'lg:grid-cols-1',
       )}
     >
-      <div className={cn(align === 'center' && 'text-center mx-auto max-w-3xl')}>
+      <div className={cn(align === 'center' && 'mx-auto max-w-3xl text-center')}>
         {kicker ? (
-          <p className="text-sm font-semibold uppercase tracking-widest text-blue-700 mb-3">{kicker}</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brass">
+            {kicker}
+          </p>
         ) : null}
-        <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-4 leading-tight">{title}</h1>
-        {description ? <p className="text-lg text-slate-700 leading-relaxed">{description}</p> : null}
+        <h1 className="mb-4 font-display text-4xl font-semibold leading-[1.08] text-ink sm:text-5xl lg:text-6xl">
+          {title}
+        </h1>
+        {description ? (
+          <p className="speakable-answer text-lg leading-relaxed text-stone-700">{description}</p>
+        ) : null}
         {children}
       </div>
-      <HeadingVisual mediaId={mediaId} heading={title} priority showCaption={align !== 'center'} />
+      <HeadingVisual
+        mediaId={mediaId}
+        heading={title}
+        priority
+        showCaption={align !== 'center'}
+        className="rounded-none border-stone-300/80"
+      />
     </header>
   )
 }

@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
+import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import Script from 'next/script'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -15,12 +16,28 @@ import { buildPageTitle } from '@/lib/metadata'
 import { absoluteMediaUrl } from '@/lib/media'
 import { GA_MEASUREMENT_ID } from '@/lib/analytics'
 import {
+  buildBusinessEntitySchema,
   buildOrganizationSchema,
+  buildPersonSchema,
   buildPlaceSchema,
   buildRealEstateAgentSchema,
   buildWebSiteSchema,
 } from '@/lib/seo'
 import './globals.css'
+
+const displayFont = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+})
+
+const sansFont = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(CONTACT_INFO.website.base),
@@ -29,25 +46,25 @@ export const metadata: Metadata = {
     template: `%s | ${CONTACT_INFO.businessName}`,
   },
   description:
-    'Explore Silverstone Ranch, Tule Springs, and Centennial Hills in Northwest Las Vegas—guard-gated enclaves, resort amenities, and expert real estate guidance from Dr. Jan Duffy for buying, selling, or investing.',
+    'Luxury Silverstone Ranch real estate in Las Vegas NV 89131—guard-gated enclaves, HOA counsel, golf disclosures, and hyperlocal representation from Dr. Jan Duffy.',
   authors: [{ name: CONTACT_INFO.agentName }],
   keywords: [
     'Silverstone Ranch',
     'Silverstone Ranch Las Vegas',
-    'Northwest Las Vegas community',
-    'Centennial Hills real estate',
-    'Las Vegas gated neighborhoods',
+    'Silverstone Ranch homes for sale',
+    'Silverstone Ranch REALTOR',
+    'The Palms Silverstone Ranch',
+    'Silverlake Silverstone Ranch',
+    '89131 homes',
     'Dr. Jan Duffy',
-    'Las Vegas REALTOR',
-    'luxury homes Las Vegas',
   ],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: buildPageTitle('Luxury Community in Northwest Las Vegas'),
+    title: buildPageTitle('Luxury Homes in Silverstone Ranch'),
     description:
-      'Discover Silverstone Ranch—guard-gated living, former golf fairway corridors, and personalized guidance from Dr. Jan Duffy throughout North Las Vegas.',
+      'Buy or sell inside Silverstone Ranch—enclave matching, guard-gate tours, and disclosure-aware pricing with Dr. Jan Duffy.',
     type: 'website',
     locale: 'en_US',
     siteName: CONTACT_INFO.businessName,
@@ -63,9 +80,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: buildPageTitle('Luxury Community Overview'),
+    title: buildPageTitle('Silverstone Ranch Luxury Real Estate'),
     description:
-      'Tour Silverstone Ranch in North Las Vegas—honest updates on the closed golf course, gated enclaves, and expert representation from Dr. Jan Duffy.',
+      'Hyperlocal Silverstone Ranch guidance—gated enclaves, HOA packets, and golf-course disclosures from Dr. Jan Duffy.',
     images: [absoluteMediaUrl('hero-guard-gated')],
     site: CONTACT_INFO.website.url,
   },
@@ -81,11 +98,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${displayFont.variable} ${sansFont.variable}`}>
       <head>
         {/* Preconnect to critical third-party origins - must be early in head */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://em.realscout.com" />
         <link rel="dns-prefetch" href="https://em.realscout.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -97,34 +112,14 @@ export default function RootLayout({
         <link rel="preconnect" href="https://imagedelivery.net" />
         <link rel="dns-prefetch" href="https://imagedelivery.net" />
         <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
-        {/* Load Inter font asynchronously to avoid 750ms render blocking */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                var link = document.createElement('link');
-                link.rel = 'stylesheet';
-                link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
-                link.media = 'print';
-                link.onload = function() { this.media = 'all'; };
-                document.head.appendChild(link);
-              })();
-            `,
-          }}
-        />
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-          <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-          />
-        </noscript>
         <SeoJsonLd
           id="global-schema"
           data={[
             buildOrganizationSchema(),
             buildWebSiteSchema(),
             buildRealEstateAgentSchema(),
+            buildPersonSchema(),
+            buildBusinessEntitySchema(),
             buildPlaceSchema(),
           ]}
         />

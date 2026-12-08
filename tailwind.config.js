@@ -15,6 +15,13 @@ module.exports = {
         xl: 'calc(var(--radius) + 4px)',
       },
       colors: {
+        ink: 'var(--ink)',
+        stone: {
+          DEFAULT: 'var(--stone)',
+          deep: 'var(--stone-deep)',
+        },
+        brass: 'var(--brass)',
+        sage: 'var(--sage)',
         background: 'var(--background)',
         foreground: 'var(--foreground)',
         card: {
@@ -67,7 +74,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Manrope', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Cormorant Garamond', 'Georgia', 'serif'],
       },
     },
   },

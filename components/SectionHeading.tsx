@@ -27,8 +27,8 @@ export function SectionHeading({
   const resolved = mediaId ?? headingMediaFromText(children)
   const headingClass =
     as === 'h2'
-      ? 'text-3xl font-bold text-slate-900 mb-4'
-      : 'text-xl font-semibold text-slate-900 mb-3'
+      ? 'font-display text-3xl font-semibold text-ink mb-4 tracking-tight sm:text-4xl'
+      : 'font-display text-xl font-semibold text-ink mb-3'
 
   return (
     <div className={cn('space-y-4', className)}>

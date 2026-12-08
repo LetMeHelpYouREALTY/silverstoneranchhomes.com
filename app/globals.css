@@ -62,22 +62,27 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  /* Using oklch color format - Tailwind v3 can use CSS variables directly */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --radius: 0.25rem;
+  /* Luxury Silverstone palette: cool stone + ink + muted brass (not purple/cream AI defaults) */
+  --ink: #141411;
+  --stone: #eceeea;
+  --stone-deep: #d7dbd4;
+  --brass: #8a7a5c;
+  --sage: #4f5d52;
+  --background: #f7f8f5;
+  --foreground: #141411;
+  --card: #ffffff;
+  --card-foreground: #141411;
+  --popover: #ffffff;
+  --popover-foreground: #141411;
+  --primary: #141411;
+  --primary-foreground: #f7f8f5;
+  --secondary: #eceeea;
+  --secondary-foreground: #141411;
+  --muted: #e4e7e1;
+  --muted-foreground: #5c635a;
+  --accent: #8a7a5c;
+  --accent-foreground: #f7f8f5;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.922 0 0);
@@ -142,11 +147,21 @@
     outline-opacity: 0.5;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans antialiased;
   }
   html {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-sans), 'Manrope', system-ui, sans-serif;
   }
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display), 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.speakable-answer {
+  max-width: 65ch;
 }
 
 /* Smooth scrolling */

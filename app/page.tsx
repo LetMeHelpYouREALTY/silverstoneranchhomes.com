@@ -5,7 +5,9 @@ import AgentSummaryCard from '@/components/AgentSummaryCard'
 import ScrollToTop from '@/components/ScrollToTop'
 import { VirtualOpenHouseButton } from '@/components/VirtualOpenHouseButton'
 import { ServicesLocationConversion } from '@/components/ServicesLocationConversion'
+import { SilverstoneServicesSection } from '@/components/SilverstoneServicesSection'
 import { SilverstoneListingCards } from '@/components/SilverstoneListingCards'
+import { AnswerFirstBlock } from '@/components/AnswerFirstBlock'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { HeadingVisual } from '@/components/HeadingVisual'
 import { GbpCtaRow } from '@/components/GbpCtaRow'
@@ -31,17 +33,17 @@ import {
 } from '@/lib/realscout/fetch-listings'
 
 export const metadata: Metadata = {
-  title: seoAbsoluteTitle('Silverstone Ranch Homes | Dr. Jan Duffy'),
+  title: seoAbsoluteTitle('Silverstone Ranch Luxury Homes | Dr. Jan Duffy'),
   description:
-    'Buy or sell in Silverstone Ranch (89131), Centennial Hills. Guard-gated enclaves, HOA guidance, and concierge real estate from Dr. Jan Duffy.',
+    'Luxury Silverstone Ranch real estate in Las Vegas NV 89131—guard-gate tours, enclave matching, HOA counsel, and golf disclosures with Dr. Jan Duffy.',
   alternates: {
     canonical: '/',
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Community Overview & Luxury Insights'),
+    title: buildPageTitle('Luxury Homes Inside Silverstone Ranch'),
     description:
-      'Discover Silverstone Ranch in Northwest Las Vegas—gated neighborhoods, curated amenities, and expert representation from Dr. Jan Duffy REALTOR®.',
+      'Buy or sell inside Silverstone Ranch only—gated enclaves, village HOA stacks, and disclosure-aware pricing from Dr. Jan Duffy REALTOR®.',
     url: CONTACT_INFO.website.url,
     type: 'website',
     images: [
@@ -100,10 +102,10 @@ export default async function HomePage() {
 
   const services = [
     buildServiceSchema({
-      name: 'Silverstone Ranch Buyer Concierge',
+      name: 'Silverstone Ranch Guard-Gate Showing Desk',
       description:
-        'Relocation strategy, private community tours, and offer negotiation tailored to Silverstone Ranch guard-gated neighborhoods.',
-      serviceType: ['BuyerRepresentation', 'RelocationService'],
+        'Pre-cleared Palms and Silverlake gate access, multi-enclave tour sequencing, and HOA guest logistics for ZIP 89131 showings.',
+      serviceType: ['BuyerRepresentation', 'TourBookingService'],
       actions: [
         buildAction({
           type: 'ScheduleAction',
@@ -113,10 +115,10 @@ export default async function HomePage() {
       ],
     }),
     buildServiceSchema({
-      name: 'Listing Concierge & Pricing Strategy',
+      name: 'Silverstone Ranch Enclave Matching & Pricing',
       description:
-        'Data-backed pricing, presentation, and negotiation framework built for luxury listings in Northwest Las Vegas.',
-      serviceType: ['SellerRepresentation'],
+        'Village-level comps for fairway and interior lots, with disclosure-aware pricing for Silverstone Ranch sellers and buyers.',
+      serviceType: ['SellerRepresentation', 'HomeValuationService'],
       actions: [
         buildAction({
           type: 'ReserveAction',
@@ -126,10 +128,10 @@ export default async function HomePage() {
       ],
     }),
     buildServiceSchema({
-      name: 'Silverstone Ranch Relocation Kit',
+      name: 'Silverstone HOA, ARC & Golf Disclosure Counsel',
       description:
-        'Guard gate procedures, school registration resources, vendor introductions, and HOA fee breakdowns for out-of-state buyers.',
-      serviceType: ['RelocationService'],
+        'Master and sub-association packet review plus golf-course disclosure briefings unique to Silverstone Ranch contracts.',
+      serviceType: ['RealEstateConsultation'],
       actions: [
         buildAction({
           type: 'ContactAction',
@@ -153,56 +155,53 @@ export default async function HomePage() {
   ) as Record<string, unknown>[]
 
   return (
-    <main className="bg-white">
+    <main className="bg-background">
       <SeoJsonLd id="home-schema" data={schemaData as Record<string, unknown>[]} />
-      <section className="bg-gradient-to-br from-blue-50 via-white to-slate-50 py-16 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl grid gap-10 lg:grid-cols-[1.2fr_1fr] items-center">
+      <section className="relative overflow-hidden border-b border-stone-300/70">
+        <div
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(138,122,92,0.12),_transparent_55%),linear-gradient(180deg,#f7f8f5_0%,#eceeea_100%)]"
+          aria-hidden
+        />
+        <div className="relative mx-auto grid max-w-6xl items-end gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-blue-700 mb-3">
-              Silverstone Ranch, Centennial Hills · {MARKET_SNAPSHOT.reportMonth}
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-brass">
+              Silverstone Ranch · Las Vegas NV 89131 · {MARKET_SNAPSHOT.reportMonth}
             </p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6 leading-tight">
-              Live Exceptionally in Silverstone Ranch, the Guard-Gated Enclave of Northwest Las Vegas
+            <h1 className="mb-6 font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
+              Silverstone Ranch luxury homes with hyperlocal representation
             </h1>
-            <p className="text-lg text-slate-700 mb-6">
-              Serving buyers and sellers in <strong className="font-semibold text-slate-900">Silverstone Ranch</strong> and{' '}
-              <strong className="font-semibold text-slate-900">Centennial Hills (89131)</strong>—from desert-modern homes to
-              resort-style amenities. Get local pricing context, HOA-aware guidance, and concierge representation from{' '}
-              {CONTACT_INFO.agentName} when you buy, sell, or relocate here.
+            <p className="speakable-answer mb-8 max-w-2xl text-lg leading-relaxed text-stone-700">
+              This site covers <strong className="font-semibold text-ink">Silverstone Ranch only</strong>—guard-gated
+              Palms and Silverlake, non-gated villages, HOA stacks, and golf-course disclosures. {CONTACT_INFO.agentName}{' '}
+              coordinates gate access, enclave matching, and pricing that reflects village comps—not metro averages.
             </p>
-            <div className="grid sm:grid-cols-3 gap-4">
+            <div className="grid gap-4 sm:grid-cols-3">
               {communityStats.map((item) => (
-                <div key={item.label} className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm">
-                  <p className="text-xs uppercase tracking-wide text-blue-600 font-semibold mb-1">{item.label}</p>
-                  <p className="text-2xl font-bold text-blue-900 mb-1">{item.value}</p>
-                  <p className="text-xs text-blue-700 leading-relaxed">{item.detail}</p>
+                <div key={item.label} className="border border-stone-300/80 bg-white/80 p-4 backdrop-blur-sm">
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-brass">{item.label}</p>
+                  <p className="mb-1 font-display text-3xl font-semibold text-ink">{item.value}</p>
+                  <p className="text-xs leading-relaxed text-stone-600">{item.detail}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/book-tour"
-                className="inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
+                className="inline-flex items-center justify-center bg-ink px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-sage"
               >
-                Schedule a Private Tour
+                Schedule a private tour
               </Link>
               <Link
                 href="/homes-for-sale"
-                className="inline-flex items-center justify-center rounded-full border border-blue-600 px-6 py-3 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"
+                className="inline-flex items-center justify-center border border-ink px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-white"
               >
-                {liveCount > 0 ? `View ${liveCount} Live Listing${liveCount === 1 ? '' : 's'}` : 'Browse Homes for Sale'}
+                {liveCount > 0 ? `View ${liveCount} live listing${liveCount === 1 ? '' : 's'}` : 'Browse homes for sale'}
               </Link>
               <Link
                 href="/home-valuation"
-                className="inline-flex items-center justify-center rounded-full border border-blue-600 px-6 py-3 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"
+                className="inline-flex items-center justify-center border border-stone-400 px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-stone-700 transition hover:border-ink hover:text-ink"
               >
-                Unlock Your Home Value
-              </Link>
-              <Link
-                href="/request-info"
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"
-              >
-                Request Community Info
+                Request valuation
               </Link>
             </div>
             <GbpCtaRow className="mt-6" />
@@ -210,33 +209,51 @@ export default async function HomePage() {
           <div className="space-y-6">
             <HeadingVisual
               mediaId="hero-guard-gated"
-              heading="Live Exceptionally in Silverstone Ranch, the Guard-Gated Enclave of Northwest Las Vegas"
+              heading="Silverstone Ranch luxury homes with hyperlocal representation"
               priority
+              className="rounded-none"
             />
-            <div className="rounded-2xl border border-blue-100 bg-white p-6 shadow-lg">
-            <SectionHeading>Why Buyers Trust Dr. Jan Duffy</SectionHeading>
-            <ul className="space-y-3 text-sm text-slate-700">
-              <li>
-                <span className="font-semibold text-blue-600">Las Vegas REALTOR®:</span> Dedicated concierge-style
-                representation for luxury and guard-gated clients.
-              </li>
-              <li>
-                <span className="font-semibold text-blue-600">Local Expertise:</span> Decades of insight on Silverstone HOA
-                covenants, golf course history, and off-market inventory.
-              </li>
-              <li>
-                <span className="font-semibold text-blue-600">Data-Driven Strategy:</span> {MARKET_SNAPSHOT.reportMonth}{' '}
-                pricing from the {MARKET_SNAPSHOT.windowLabel} window, then negotiation from appraisal to closing.
-              </li>
-              <li>
-                <span className="font-semibold text-blue-600">Relocation Ready:</span> Seamless coordination with preferred
-                lenders, movers, inspectors, and staging partners.
-              </li>
-            </ul>
+            <div className="border border-stone-300/80 bg-white p-6">
+              <SectionHeading showImage={false}>Why Silverstone Ranch buyers work with Dr. Jan Duffy</SectionHeading>
+              <ul className="mt-4 space-y-3 text-sm text-stone-700">
+                <li>
+                  <span className="font-semibold text-ink">Gate logistics:</span> Palms and Silverlake showings start with
+                  cleared guest lists—not curb waits.
+                </li>
+                <li>
+                  <span className="font-semibold text-ink">Village comps:</span> Pricing and offers sliced by enclave, lot
+                  orientation, and golf-adjacent exposure.
+                </li>
+                <li>
+                  <span className="font-semibold text-ink">{MARKET_SNAPSHOT.reportMonth} data:</span> Launch bands from the{' '}
+                  {MARKET_SNAPSHOT.windowLabel} window, then negotiation through appraisal.
+                </li>
+                <li>
+                  <span className="font-semibold text-ink">Disclosure first:</span> HOA packets and golf-course status
+                  reviewed before contingencies burn.
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
+
+      <section className="border-b border-stone-300/70 bg-white px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">
+          <AnswerFirstBlock
+            question="What makes Silverstone Ranch real estate different from the rest of Las Vegas?"
+            answer="Silverstone Ranch is a multi-enclave master plan in ZIP 89131 with its own gate procedures, village HOA layers, and a closed golf course that still affects disclosures and pricing. Buyers and sellers need representation that sequences showings by enclave and prices homes against Silverstone comps—not a metro-wide average."
+            points={[
+              'Guard-gated villages (The Palms, Silverlake) vs non-gated enclaves',
+              'Master HOA plus sub-association dues and ARC rules',
+              'Golf-course status as a standing disclosure topic',
+            ]}
+            mediaId="hero-aerial-community"
+          />
+        </div>
+      </section>
+
+      <SilverstoneServicesSection limit={6} />
 
       <ServicesLocationConversion />
 
@@ -265,38 +282,37 @@ export default async function HomePage() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200">
         <div className="mx-auto max-w-6xl space-y-10">
           <div>
-            <SectionHeading>Silverstone Service Suite</SectionHeading>
+            <SectionHeading>How Silverstone Ranch transactions stay on timeline</SectionHeading>
             <HeadingVisual
-              mediaId="section-buyer-tour"
-              heading="Silverstone Service Suite"
-              className="mb-6"
+              mediaId="section-finance"
+              heading="How Silverstone Ranch transactions stay on timeline"
+              className="mb-6 rounded-none"
             />
-            <p className="text-slate-700 leading-relaxed mb-6">
-              Buying or selling inside a guard-gated community demands precision. Dr. Duffy’s in-house service suite gives clients
-              one point of contact for every milestone—research, pricing, presentation, negotiation, and post-closing support. The
-              result is a streamlined experience that protects timelines and keeps stakeholders aligned from strategy session to
-              key handoff.
+            <p className="speakable-answer mb-6 leading-relaxed text-stone-700">
+              Buying or selling inside Silverstone Ranch fails when gate access, HOA packets, or golf disclosures arrive late.
+              Dr. Duffy keeps one point of contact from research through key handoff so village rules never surprise the escrow
+              calendar.
             </p>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm">
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">Research & Forecasting</h3>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Weekly market briefs analyze pricing bands, absorption rates, and buyer demographics for each Silverstone
-                  enclave. You know exactly how your home stacks up before the first showing.
+            <div className="grid gap-6 md:grid-cols-3">
+              <div className="border border-stone-300/80 bg-stone-50/80 p-5">
+                <h3 className="mb-2 font-display text-xl font-semibold text-ink">Enclave research</h3>
+                <p className="text-sm leading-relaxed text-stone-700">
+                  Weekly briefs compare pricing bands and absorption by Silverstone village—not a single 89131 average—before
+                  the first showing or list price.
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm">
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">Presentation & Storytelling</h3>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Certified staging partners, cinematic photography, and narrative-rich marketing copy highlight indoor-outdoor
-                  living, golf course disclosures, and community amenities buyers crave.
+              <div className="border border-stone-300/80 bg-stone-50/80 p-5">
+                <h3 className="mb-2 font-display text-xl font-semibold text-ink">Presentation inside the gates</h3>
+                <p className="text-sm leading-relaxed text-stone-700">
+                  Staging, photography, and listing copy that disclose golf-course context and highlight indoor-outdoor living
+                  buyers expect in this master plan.
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm">
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">Contract to Closing</h3>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Concierge transaction managers coordinate inspections, appraisal responses, HOA approvals, and concierge move
-                  services so every signature lands on time.
+              <div className="border border-stone-300/80 bg-stone-50/80 p-5">
+                <h3 className="mb-2 font-display text-xl font-semibold text-ink">HOA to closing</h3>
+                <p className="text-sm leading-relaxed text-stone-700">
+                  Resale package deadlines, gate remotes, appraisal responses, and ARC timelines tracked so signatures land on
+                  schedule.
                 </p>
               </div>
             </div>
@@ -315,42 +331,42 @@ export default async function HomePage() {
               and strong resale demand.
             </p>
             <div className="grid gap-6 md:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm">
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">Education & Enrichment</h3>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Homes in Silverstone Ranch are typically zoned to {`O'Roarke Elementary`}, Cadwallader Middle, and Arbor
-                  View High—verify the current assignment at ccsd.net/zoning before you offer. Nearby options include
-                  Somerset Academy, Doral Red Rock, and Faith Lutheran within about 20 minutes. Weekend programming
-                  includes STEM labs, sports at Centennial Hills YMCA, and arts at the Centennial library complex.
+              <div className="border border-stone-300/80 bg-stone-50/80 p-5">
+                <h3 className="mb-2 font-display text-xl font-semibold text-ink">School zoning for Silverstone Ranch addresses</h3>
+                <p className="text-sm leading-relaxed text-stone-700">
+                  Many Silverstone Ranch streets are currently assigned to {`O'Roarke Elementary`}, Cadwallader Middle, and
+                  Arbor View High—confirm the live map at ccsd.net/zoning for the exact address before you write an offer.
+                  Charter and private campuses within about a 20-minute drive include Somerset Academy, Doral Red Rock, and
+                  Faith Lutheran. Nearby recreation and library programming is available at Centennial Hills facilities.
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm">
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">Outdoor & Wellness</h3>
+              <div className="border border-stone-300/80 bg-stone-50/80 p-5">
+                <h3 className="mb-2 font-display text-xl font-semibold text-ink">Parks, trails, and recreation inside the ranch</h3>
                 <HeadingVisual
                   mediaId="section-outdoor-trails"
-                  heading="Outdoor & Wellness"
-                  className="mb-3"
+                  heading="Parks, trails, and recreation inside the ranch"
+                  className="mb-3 rounded-none"
                   showCaption={false}
                 />
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Walking loops, pickleball courts, splash pads, and picnic lawns create resort energy inside the gates. A
-                  five-minute drive unlocks Floyd Lamb Park fishing lagoons, Mount Charleston trails, and mountain biking in
-                  Skye Canyon. Residents participate in sunrise yoga, twilight concerts, and desert stargazing nights arranged
-                  by the HOA concierge.
+                <p className="text-sm leading-relaxed text-stone-700">
+                  Silverstone Ranch amenities include walking loops, pickleball courts, splash pads, and picnic lawns. Floyd
+                  Lamb Park lagoons and Mount Charleston trailheads are roughly a short drive from the community gates. HOA
+                  calendars list seasonal concerts and outdoor events—confirm schedules in current HOA notices.
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm">
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">Dining & Conveniences</h3>
+              <div className="border border-stone-300/80 bg-stone-50/80 p-5">
+                <h3 className="mb-2 font-display text-xl font-semibold text-ink">Shopping and dining near ZIP 89131</h3>
                 <HeadingVisual
                   mediaId="section-dining-plaza"
-                  heading="Dining & Conveniences"
-                  className="mb-3"
+                  heading="Shopping and dining near ZIP 89131"
+                  className="mb-3 rounded-none"
                   showCaption={false}
                 />
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Grocery runs are effortless with Whole Foods, Smith’s Marketplace, and Costco nearby. Local eateries such as
-                  The Stove, Firefly Tapas, and Tenaya Creek Brewery join boutique coffee shops and pastry bars. Downtown
-                  Summerlin’s culinary scene and Red Rock Canyon’s lodge dining remain under 20 minutes away.
+                <p className="text-sm leading-relaxed text-stone-700">
+                  Grocery and retail corridors around Centennial Hills include Whole Foods, Smith’s Marketplace, and Costco.
+                  Nearby restaurants such as The Stove, Firefly Tapas, and Tenaya Creek Brewery sit within typical Northwest
+                  Las Vegas drive times. Downtown Summerlin and Red Rock Canyon lodge dining are generally under 20 minutes
+                  from Silverstone Ranch.
                 </p>
               </div>
             </div>
