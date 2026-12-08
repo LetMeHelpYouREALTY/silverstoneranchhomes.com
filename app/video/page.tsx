@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { FaqSection } from '@/components/FaqSection'
 import { VIDEO_FAQS } from '@/lib/hyperlocal-faqs'
@@ -20,22 +20,22 @@ const faqs = VIDEO_FAQS.map((f) => ({ question: f.question, answer: f.answer }))
 const thumbnailUrl = absoluteMediaUrl('section-video-tour')
 
 export const metadata: Metadata = {
-  title: buildHyperlocalTitle(
+  title: seoAbsoluteTitle(
     hasWatchableVideo
-      ? 'Silverstone Ranch Video Tours'
-      : 'Silverstone Ranch Virtual Tours'
+      ? 'Silverstone Ranch Video Tour | Las Vegas 89131'
+      : 'Silverstone Ranch Virtual Tour | Book Live Walk-Through',
   ),
   description: hasWatchableVideo
-    ? `Watch Silverstone Ranch (89131) community video and schedule a live walk-through with ${CONTACT_INFO.agentName} for Centennial Hills buyers.`
-    : `Schedule a live virtual or in-person Silverstone Ranch (89131) tour with ${CONTACT_INFO.agentName}—preview homes, amenities, and Centennial Hills access.`,
+    ? `Watch the Silverstone Ranch Las Vegas video tour (89131), then schedule a live walk-through with ${CONTACT_INFO.agentName}.`
+    : `Book a live virtual or in-person Silverstone Ranch Las Vegas (89131) tour with ${CONTACT_INFO.agentName}—homes, parks, and enclaves.`,
   alternates: {
     canonical: '/video',
   },
   openGraph: withShareImage(
     {
-      title: buildPageTitle(
-        hasWatchableVideo ? 'Video Tour Library' : 'Virtual Tour Booking'
-      ),
+      title: hasWatchableVideo
+        ? 'Silverstone Ranch Video Tour | Las Vegas 89131'
+        : 'Silverstone Ranch Virtual Tour | Book Live Walk-Through',
       description: hasWatchableVideo
         ? 'Stream the Silverstone Ranch community tour, then book a live walk-through with Dr. Jan Duffy.'
         : 'Book a live virtual or private in-person tour of Silverstone Ranch homes and amenities with Dr. Jan Duffy.',
@@ -84,8 +84,8 @@ export default function VideoPage() {
         <div className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
             {hasWatchableVideo
-              ? 'Silverstone Ranch Virtual Tour & Video'
-              : 'Silverstone Ranch Virtual Tours'}
+              ? 'Silverstone Ranch Video Tour — Las Vegas 89131'
+              : 'Silverstone Ranch Virtual Tour — Book a Live Walk-Through'}
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             {hasWatchableVideo

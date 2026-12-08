@@ -32,7 +32,10 @@ module.exports = {
           900: '#1c1f1c',
           950: '#141411',
         },
-        brass: 'var(--brass)',
+        brass: {
+          DEFAULT: 'var(--brass)',
+          bright: 'var(--brass-bright)',
+        },
         sage: 'var(--sage)',
         background: 'var(--background)',
         foreground: 'var(--foreground)',

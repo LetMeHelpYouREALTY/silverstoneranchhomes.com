@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { MARKET_SNAPSHOT } from '@/lib/market-data'
-import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildHowToSchema, buildWebPageSchema } from '@/lib/seo'
@@ -12,9 +12,9 @@ const path = '/buy-with-agent'
 const canonicalUrl = `${CONTACT_INFO.website.base}${path}`
 
 export const metadata: Metadata = {
-  title: buildHyperlocalTitle('Silverstone Ranch Buyer Agent'),
+  title: seoAbsoluteTitle('Silverstone Ranch Buyer Agent | Las Vegas 89131'),
   description:
-    'Discover why partnering with Dr. Jan Duffy as your buyer agent in Silverstone Ranch gives you negotiation leverage, inside access to listings, and a seamless closing.',
+    `Buy Silverstone Ranch with ${CONTACT_INFO.agentName}—gate logistics, enclave comps, HOA/golf disclosures, and offer strategy in Las Vegas 89131. Call ${CONTACT_INFO.phone.display}.`,
   keywords: [
     'Silverstone Ranch buyer agent',
     'buying a home Silverstone Ranch',
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Why You Need a Buyer Agent'),
+    title: 'Silverstone Ranch Buyer Agent | Las Vegas 89131',
     description:
-      'Partner with Dr. Jan Duffy REALTOR® to unlock pre-market opportunities, negotiate confidently, and streamline your Silverstone Ranch home purchase.',
+      'Buyer representation for Silverstone Ranch: pre-market alerts, negotiation, and disclosure review with Dr. Jan Duffy REALTOR®.',
     url: canonicalUrl,
     type: 'article',
   },
@@ -475,11 +475,11 @@ export default function BuyWithAgentPage() {
             Buyer Representation
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Why You Need a Buyer Agent for Silverstone Ranch
+            Silverstone Ranch Buyer Agent — Las Vegas 89131
           </h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Partner with Dr. Jan Duffy to unlock off-market inventory, negotiate confidently, and complete due diligence in the
-            Silverstone Ranch community of Northwest Las Vegas.
+          <p className="speakable-answer text-lg text-gray-600 max-w-3xl mx-auto">
+            Partner with {CONTACT_INFO.agentName} to buy inside Silverstone Ranch: gate-cleared tours, enclave comps, HOA and
+            golf disclosures, and offer strategy in Northwest Las Vegas.
           </p>
         </section>
 

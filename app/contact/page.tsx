@@ -1,23 +1,23 @@
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { buildAction, buildFaqSchema, buildServiceSchema, buildWebPageSchema } from '@/lib/seo'
 import { CONTACT_FAQS } from '@/lib/hyperlocal-faqs'
 import ContactPageClient from './ContactPageClient'
 
 export const metadata: Metadata = {
-  title: buildHyperlocalTitle('Contact Silverstone Ranch REALTOR®'),
+  title: seoAbsoluteTitle('Contact Dr. Jan Duffy | Silverstone Ranch Las Vegas'),
   description:
-    `Contact ${CONTACT_INFO.agentName} for Silverstone Ranch (89131) tours, valuations, and HOA guidance. Call ${CONTACT_INFO.phone.display}, email, or chat with ${CONTACT_INFO.businessName}.`,
+    `Contact ${CONTACT_INFO.agentName} for Silverstone Ranch Las Vegas (89131) tours, valuations, and HOA guidance. Call ${CONTACT_INFO.phone.display} or schedule online.`,
   alternates: {
     canonical: '/contact',
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Contact'),
+    title: 'Contact Dr. Jan Duffy | Silverstone Ranch Las Vegas',
     description:
-      `Reach ${CONTACT_INFO.businessName} for property tours, valuations, and HOA guidance. Connect by phone, email, or chat.`,
+      `Call ${CONTACT_INFO.phone.display} or book a Silverstone Ranch strategy session—tours, valuations, and HOA guidance.`,
     url: `${CONTACT_INFO.website.base}/contact`,
     type: 'website',
   },
@@ -29,9 +29,9 @@ export default function ContactPage() {
   const path = '/contact'
   const pageSchema = buildWebPageSchema({
     path,
-    name: `Contact ${CONTACT_INFO.businessName}`,
+    name: 'Contact Dr. Jan Duffy — Silverstone Ranch Las Vegas',
     description:
-      `Connect with ${CONTACT_INFO.businessName} by phone, email, or chat for Las Vegas real estate support.`,
+      `Contact ${CONTACT_INFO.agentName} for Silverstone Ranch Las Vegas tours, valuations, and HOA guidance.`,
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Contact', path },

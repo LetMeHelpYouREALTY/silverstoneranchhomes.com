@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { FaqSection } from '@/components/FaqSection'
 import { PRICE_FEATURES_FAQS } from '@/lib/hyperlocal-faqs'
@@ -14,17 +14,19 @@ const path = '/price-features'
 const faqs = PRICE_FEATURES_FAQS.map((f) => ({ question: f.question, answer: f.answer }))
 
 export const metadata: Metadata = {
-  title: buildHyperlocalTitle('Silverstone Ranch Prices & Features'),
+  title: seoAbsoluteTitle(
+    `Silverstone Ranch Prices & Features | ${MARKET_SNAPSHOT.medianPriceShort} Median`,
+  ),
   description:
-    `Silverstone Ranch (89131) price guide: ${MARKET_SNAPSHOT.priceRange} median ${MARKET_SNAPSHOT.medianPrice}. Upgrade ROI, HOA tiers, and lifestyle features in Centennial Hills from ${CONTACT_INFO.agentName}.`,
+    `Silverstone Ranch Las Vegas prices and features (89131): ${MARKET_SNAPSHOT.medianPrice} median sold, HOA tiers, upgrades, and enclave notes from ${CONTACT_INFO.agentName}.`,
   alternates: {
     canonical: '/price-features',
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Price & Features Guide'),
+    title: `Silverstone Ranch Prices & Features | ${MARKET_SNAPSHOT.medianPriceShort} Median`,
     description:
-      'Compare pricing tiers, upgrade ROI, and community amenities across Silverstone Ranch enclaves with curated guidance from Dr. Jan Duffy.',
+      'Compare Silverstone Ranch pricing, upgrade ROI, and amenity value across enclaves with guidance from Dr. Jan Duffy.',
     url: `${CONTACT_INFO.website.base}/price-features`,
     type: 'website',
   },
@@ -165,11 +167,11 @@ export default function PriceFeaturesPage() {
       <div className="mx-auto max-w-6xl space-y-16">
         <section className="text-center max-w-3xl mx-auto">
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Silverstone Ranch Features & Lifestyle
+            Silverstone Ranch Prices & Features — Las Vegas 89131
           </h1>
-          <p className="text-lg text-gray-600">
-            Discover hallmark design elements, floor plan versatility, and neighborhood advantages that make Silverstone Ranch a
-            top choice in Northwest Las Vegas.
+          <p className="speakable-answer text-lg text-gray-600">
+            Silverstone Ranch price and feature guide: {MARKET_SNAPSHOT.medianPrice} median sold ({MARKET_SNAPSHOT.windowLabel}),
+            HOA tiers, common upgrades, and what changes value by enclave in Northwest Las Vegas.
           </p>
         </section>
 

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { MARKET_SNAPSHOT } from '@/lib/market-data'
-import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildHowToSchema, buildWebPageSchema } from '@/lib/seo'
@@ -12,9 +12,9 @@ const path = '/sell-with-agent'
 const canonicalUrl = `${CONTACT_INFO.website.base}${path}`
 
 export const metadata: Metadata = {
-  title: buildHyperlocalTitle('Sell Your Silverstone Ranch Home'),
+  title: seoAbsoluteTitle('Sell Your Silverstone Ranch Home | Listing Agent 89131'),
   description:
-    'Maximize your Silverstone Ranch sale price with Dr. Jan Duffy. Learn how expert marketing, disclosure management, and negotiation protect your equity.',
+    `Sell your Silverstone Ranch home in Las Vegas 89131 with ${CONTACT_INFO.agentName}—village pricing, HOA marketing rules, golf disclosures, and negotiation. Call ${CONTACT_INFO.phone.display}.`,
   keywords: [
     'Silverstone Ranch listing agent',
     'sell Silverstone Ranch home',
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Why You Need an Agent to Sell Your Home'),
+    title: 'Sell Your Silverstone Ranch Home | Listing Agent 89131',
     description:
-      'Position your Silverstone Ranch listing for top-dollar results with strategic pricing, luxury marketing, and negotiation led by Dr. Jan Duffy REALTOR®.',
+      'List Silverstone Ranch with village comps, disclosure-ready marketing, and negotiation led by Dr. Jan Duffy REALTOR®.',
     url: canonicalUrl,
     type: 'article',
   },
@@ -496,11 +496,11 @@ export default function SellWithAgentPage() {
             Listing Representation
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Why You Need an Agent to Sell Your Silverstone Ranch Home
+            Sell Your Silverstone Ranch Home — Listing Agent 89131
           </h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Retain maximum equity and close with confidence by teaming with Dr. Jan Duffy—a proven Silverstone Ranch listing
-            specialist with data-driven marketing and negotiation expertise.
+          <p className="speakable-answer text-lg text-gray-600 max-w-3xl mx-auto">
+            List with {CONTACT_INFO.agentName}: Silverstone Ranch village pricing, HOA marketing rules, golf-course
+            disclosures, and negotiation built for Las Vegas 89131 sellers.
           </p>
         </section>
 

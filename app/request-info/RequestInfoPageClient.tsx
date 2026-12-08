@@ -10,7 +10,9 @@ export default function RequestInfoPageClient() {
   return (
     <div className="mx-auto max-w-4xl">
       <div className="text-center mb-12">
-        <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Request Silverstone Ranch Market Info</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+          Request Silverstone Ranch Info — Schedule with Dr. Duffy
+        </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto">
           Schedule time with Dr. Jan Duffy to receive tailored Silverstone Ranch insights—featured listings, HOA details, and current market opportunities.
         </p>

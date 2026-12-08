@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { FaqSection } from '@/components/FaqSection'
 import { REQUEST_INFO_FAQS } from '@/lib/hyperlocal-faqs'
@@ -11,17 +11,17 @@ const path = '/request-info'
 const faqs = REQUEST_INFO_FAQS.map((f) => ({ question: f.question, answer: f.answer }))
 
 export const metadata: Metadata = {
-  title: buildHyperlocalTitle('Request Silverstone Ranch Market Info'),
+  title: seoAbsoluteTitle('Request Silverstone Ranch Info | Schedule with Dr. Duffy'),
   description:
-    `Request Silverstone Ranch (89131) relocation kits, HOA breakdowns, listing alerts, and market intel from ${CONTACT_INFO.agentName} in Centennial Hills.`,
+    `Request Silverstone Ranch Las Vegas (89131) market info, HOA breakdowns, and listing alerts—or schedule directly with ${CONTACT_INFO.agentName}. Call ${CONTACT_INFO.phone.display}.`,
   alternates: {
     canonical: path,
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Request Silverstone Ranch Info | 89131'),
+    title: 'Request Silverstone Ranch Info | Schedule with Dr. Duffy',
     description:
-      'Receive Silverstone Ranch relocation kits, listing previews, and strategy sessions curated by Dr. Jan Duffy REALTOR®.',
+      'Get Silverstone Ranch relocation kits, listing previews, and a strategy session with Dr. Jan Duffy REALTOR®.',
     url: `${CONTACT_INFO.website.base}${path}`,
     type: 'website',
   },

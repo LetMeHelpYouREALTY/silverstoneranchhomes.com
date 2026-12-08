@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { buildFaqSchema, buildEducationalOrganizationSchema, buildWebPageSchema } from '@/lib/seo'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SCHOOLS_NEAR_SILVERSTONE } from '@/lib/schools-near-silverstone'
 import { SCHOOLS_FAQS } from '@/lib/hyperlocal-faqs'
 import { ASSIGNED_SCHOOLS } from '@/lib/market-data'
@@ -12,17 +12,17 @@ import { HeadingVisual } from '@/components/HeadingVisual'
 import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
-  title: buildHyperlocalTitle('Silverstone Ranch Schools Guide'),
+  title: seoAbsoluteTitle('Silverstone Ranch Schools | CCSD Zoning 89131'),
   description:
-    `Schools serving Silverstone Ranch (89131): ${ASSIGNED_SCHOOLS.elementary}, ${ASSIGNED_SCHOOLS.middle}, and ${ASSIGNED_SCHOOLS.high}. CCSD zoning guide and enrollment help from ${CONTACT_INFO.agentName}.`,
+    `Schools for Silverstone Ranch Las Vegas (89131): ${ASSIGNED_SCHOOLS.elementary}, ${ASSIGNED_SCHOOLS.middle}, ${ASSIGNED_SCHOOLS.high}. Verify zoning at ccsd.net—help from ${CONTACT_INFO.agentName}.`,
   alternates: {
     canonical: '/schools',
   },
   openGraph: withShareImage(
     {
-      title: buildPageTitle('Silverstone Ranch Schools | 89131 CCSD Guide'),
+      title: 'Silverstone Ranch Schools | CCSD Zoning 89131',
       description:
-        `CCSD schools for Silverstone Ranch: ${ASSIGNED_SCHOOLS.elementary}, ${ASSIGNED_SCHOOLS.middle}, and ${ASSIGNED_SCHOOLS.high}. Enrollment contacts and relocation support.`,
+        `CCSD campuses for Silverstone Ranch: ${ASSIGNED_SCHOOLS.elementary}, ${ASSIGNED_SCHOOLS.middle}, ${ASSIGNED_SCHOOLS.high}. Enrollment and relocation notes.`,
       url: `${CONTACT_INFO.website.base}/schools`,
       type: 'website',
     },
@@ -36,9 +36,9 @@ export default function SchoolsPage() {
   const path = '/schools'
   const pageSchema = buildWebPageSchema({
     path,
-    name: 'Silverstone Ranch Schools Guide',
+    name: 'Silverstone Ranch Schools — CCSD Zoning Guide (89131)',
     description:
-      'Guide to CCSD campuses zoned near Silverstone Ranch in Northwest Las Vegas, including enrollment contacts and verification steps at ccsd.net/zoning.',
+      'CCSD schools for Silverstone Ranch Las Vegas 89131, including enrollment contacts and verification steps at ccsd.net/zoning.',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Schools', path },
@@ -73,11 +73,12 @@ export default function SchoolsPage() {
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Silverstone Ranch Schools | Education in Northwest Las Vegas
+            Silverstone Ranch Schools — CCSD Zoning Guide (89131)
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Comprehensive guide to CCSD campuses zoned near Silverstone Ranch, including
-            elementary, middle, and high school options in Northwest Las Vegas.
+          <p className="speakable-answer text-xl text-gray-600 max-w-3xl mx-auto">
+            Schools commonly associated with Silverstone Ranch in Las Vegas: {ASSIGNED_SCHOOLS.elementary},{' '}
+            {ASSIGNED_SCHOOLS.middle}, and {ASSIGNED_SCHOOLS.high}. Always verify the current zone for a specific
+            address at ccsd.net before you enroll.
           </p>
         </div>
 

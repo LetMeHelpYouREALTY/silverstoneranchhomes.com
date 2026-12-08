@@ -67,7 +67,8 @@
   --ink: #141411;
   --stone: #eceeea;
   --stone-deep: #d7dbd4;
-  --brass: #6b5d45;
+  --brass: #5c4f3a; /* darker for ≥4.5:1 on light backgrounds */
+  --brass-bright: #d2c19a; /* light brass for text on ink/dark surfaces */
   --sage: #4f5d52;
   --background: #f7f8f5;
   --foreground: #141411;

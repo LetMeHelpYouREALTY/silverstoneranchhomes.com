@@ -18,7 +18,7 @@ export default function Footer() {
                 <Home className="h-6 w-6 text-white" />
               </div>
               <div>
-                <div className="font-display text-2xl font-semibold text-white transition-colors group-hover:text-brass">
+                <div className="font-display text-2xl font-semibold text-white transition-colors group-hover:text-brass-bright">
                   Silverstone Ranch
                 </div>
                 <div className="text-[11px] uppercase tracking-[0.14em] text-stone-500">Luxury homes · 89131</div>
@@ -308,25 +308,25 @@ export default function Footer() {
               <p className="text-sm md:text-base font-semibold text-gray-200 tracking-wide">
                 Silverstone Ranch Specialists | Dr. Jan Duffy REALTOR®
               </p>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-stone-400 mt-1">
                 Berkshire Hathaway HomeServices Nevada Properties since September 2008 · License S.0197614.LLC
               </p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-stone-400 mt-1">
                 © {currentYear} {CONTACT_INFO.businessName}. All rights reserved.
               </p>
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-stone-400 mt-2">
                 Office hours: {CONTACT_INFO.businessHours.display} daily · Languages:{' '}
                 {CONTACT_INFO.languagesOffered.join(', ')}
               </p>
               <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
-                <a href={`tel:${CONTACT_INFO.phone.tel}`} className="text-brass hover:text-white">
+                <a href={`tel:${CONTACT_INFO.phone.tel}`} className="text-brass-bright hover:text-white">
                   Call {CONTACT_INFO.phone.display}
                 </a>
                 <a
                   href={CONTACT_INFO.gbp.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brass hover:text-white"
+                  className="text-brass-bright hover:text-white"
                 >
                   Directions
                 </a>
@@ -334,7 +334,7 @@ export default function Footer() {
                   href={CONTACT_INFO.gbp.reviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brass hover:text-white"
+                  className="text-brass-bright hover:text-white"
                 >
                   Google Reviews
                 </a>

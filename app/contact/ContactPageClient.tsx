@@ -22,7 +22,9 @@ export default function ContactPageClient({ faqs }: ContactPageClientProps) {
   return (
     <div className="mx-auto max-w-4xl">
       <div className="text-center mb-12">
-        <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Contact Dr. Jan Duffy | Silverstone Ranch REALTOR®</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+          Contact Dr. Jan Duffy — Silverstone Ranch Las Vegas
+        </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto">
           Schedule a private conversation about properties, tours, valuations, or any real estate needs in Silverstone Ranch.
         </p>
