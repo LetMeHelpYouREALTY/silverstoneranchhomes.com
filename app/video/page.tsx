@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
@@ -7,7 +6,7 @@ import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { FaqSection } from '@/components/FaqSection'
 import { VIDEO_FAQS } from '@/lib/hyperlocal-faqs'
 import { buildFaqSchema, buildVideoObjectSchema, buildWebPageSchema } from '@/lib/seo'
-import { absoluteMediaUrl, MEDIA_ASSETS } from '@/lib/media'
+import { absoluteMediaUrl } from '@/lib/media'
 import { SectionHeading } from '@/components/SectionHeading'
 import {
   hasWatchableVideo,
@@ -18,7 +17,6 @@ import {
 const path = '/video'
 const faqs = VIDEO_FAQS.map((f) => ({ question: f.question, answer: f.answer }))
 const thumbnailUrl = absoluteMediaUrl('section-video-tour')
-const poster = MEDIA_ASSETS['section-video-tour']
 
 export const metadata: Metadata = {
   title: buildHyperlocalTitle(
@@ -96,12 +94,16 @@ export default function VideoPage() {
         </div>
 
         <div className="bg-white rounded-lg shadow-xl p-8 md:p-12 mb-12">
-          <SectionHeading mediaId="section-video-tour">
+          <SectionHeading
+            mediaId="section-video-tour"
+            // Player/poster below is the single visual — avoid stacking the same asset twice.
+            showImage={!hasWatchableVideo}
+          >
             {hasWatchableVideo ? 'Property Virtual Tour' : 'Book a Live Virtual Tour'}
           </SectionHeading>
 
           {hasWatchableVideo && YOUTUBE_EMBED_URL ? (
-            <div className="mb-8 overflow-hidden rounded-2xl border border-blue-100 bg-black aspect-video">
+            <div className="mb-8 aspect-video overflow-hidden rounded-2xl border border-blue-100 bg-black">
               <iframe
                 title="Silverstone Ranch Virtual Community Tour"
                 src={YOUTUBE_EMBED_URL}
@@ -112,19 +114,7 @@ export default function VideoPage() {
                 referrerPolicy="strict-origin-when-cross-origin"
               />
             </div>
-          ) : (
-            <div className="mb-8 overflow-hidden rounded-2xl border border-blue-100 bg-slate-100">
-              <Image
-                src={poster.localPath}
-                alt={poster.alt}
-                width={poster.width}
-                height={poster.height}
-                className="h-auto w-full object-cover"
-                sizes="(max-width: 896px) 100vw, 896px"
-                priority
-              />
-            </div>
-          )}
+          ) : null}
 
           <div className="rounded-2xl border border-blue-100 bg-blue-50 p-6 text-center">
             <p className="mb-4 text-lg text-gray-700">

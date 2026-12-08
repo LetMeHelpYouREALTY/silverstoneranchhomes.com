@@ -1,21 +1,22 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { SectionHeading } from '@/components/SectionHeading'
-import { MEDIA_ASSETS } from '@/lib/media'
 import { hasWatchableVideo, YOUTUBE_EMBED_URL } from '@/lib/video-config'
-
-const poster = MEDIA_ASSETS['section-video-tour']
 
 export default function VideoSection() {
   return (
     <section id="video" className="scroll-mt-20 bg-gray-50 px-4 py-20 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
-        <SectionHeading className="text-center" mediaId="section-video-tour">
+        <SectionHeading
+          className="text-center"
+          mediaId="section-video-tour"
+          // When a player is present it is the single visual; otherwise SectionHeading shows the poster once.
+          showImage={!hasWatchableVideo}
+        >
           Silverstone Ranch Virtual Tour
         </SectionHeading>
 
-        <div className="mb-8 aspect-video overflow-hidden rounded-lg bg-gray-100">
-          {hasWatchableVideo && YOUTUBE_EMBED_URL ? (
+        {hasWatchableVideo && YOUTUBE_EMBED_URL ? (
+          <div className="mb-8 aspect-video overflow-hidden rounded-lg bg-gray-100">
             <iframe
               title="Silverstone Ranch Virtual Community Tour"
               src={YOUTUBE_EMBED_URL}
@@ -25,17 +26,8 @@ export default function VideoSection() {
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
             />
-          ) : (
-            <Image
-              src={poster.localPath}
-              alt={poster.alt}
-              width={poster.width}
-              height={poster.height}
-              className="h-full w-full object-cover"
-              sizes="(max-width: 896px) 100vw, 896px"
-            />
-          )}
-        </div>
+          </div>
+        ) : null}
 
         <div className="text-center">
           <p className="mb-4 text-gray-700">
