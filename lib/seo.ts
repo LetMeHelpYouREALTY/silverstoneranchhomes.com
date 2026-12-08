@@ -5,10 +5,17 @@ import { absoluteMediaUrl } from './media'
 export const SCHEMA_IDS = {
   website: `${CONTACT_INFO.website.base}/#website`,
   organization: `${CONTACT_INFO.website.base}/#organization`,
+  brokerage: `${CONTACT_INFO.website.base}/#brokerage`,
   business: `${CONTACT_INFO.website.base}/#business`,
   agent: `${CONTACT_INFO.website.base}/#agent`,
   person: `${CONTACT_INFO.website.base}/#person`,
 } as const
+
+/** Silverstone Ranch only — this site's schema areaServed (not the metro-wide contact list). */
+const SILVERSTONE_AREA_SERVED = [
+  'Silverstone Ranch, Las Vegas, NV 89131',
+  'Centennial Hills, Las Vegas, NV 89131',
+] as const
 
 type BreadcrumbItem = {
   name: string
@@ -145,7 +152,7 @@ export function buildOpeningHoursSpecification() {
 }
 
 /**
- * Base organization schema used across the site.
+ * Site brand organization (publisher). Distinct from brokerage (#brokerage).
  */
 export function buildOrganizationSchema() {
   return {
@@ -156,6 +163,7 @@ export function buildOrganizationSchema() {
     url: CONTACT_INFO.website.url,
     foundingDate: CONTACT_INFO.foundingDate,
     logo: absoluteMediaUrl('hero-guard-gated'),
+    parentOrganization: { '@id': SCHEMA_IDS.brokerage },
     sameAs: [
       ...CONTACT_INFO.socialProfiles.map((profile) => profile.url),
       CONTACT_INFO.gbp.mapsSearchUrl,
@@ -166,10 +174,21 @@ export function buildOrganizationSchema() {
         '@type': 'ContactPoint',
         telephone: CONTACT_INFO.phone.international,
         contactType: 'customer service',
-        areaServed: ['Silverstone Ranch, Las Vegas, NV 89131', ...CONTACT_INFO.serviceAreas],
+        areaServed: [...SILVERSTONE_AREA_SERVED],
         availableLanguage: CONTACT_INFO.languagesOffered,
       },
     ],
+  }
+}
+
+/** Brokerage employer node — Berkshire Hathaway HomeServices (not the site brand). */
+export function buildBrokerageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': SCHEMA_IDS.brokerage,
+    name: CONTACT_INFO.brokerage,
+    url: 'https://www.bhhsnv.com/',
   }
 }
 
@@ -232,12 +251,7 @@ export function buildRealEstateAgentSchema() {
       'Silverstone Ranch fairway lot pricing',
       '89131 relocation virtual tours',
     ],
-    worksFor: {
-      '@type': 'Organization',
-      '@id': SCHEMA_IDS.organization,
-      name: CONTACT_INFO.brokerage,
-      url: CONTACT_INFO.website.url,
-    },
+    worksFor: { '@id': SCHEMA_IDS.brokerage },
     subjectOf: { '@id': SCHEMA_IDS.person },
     sameAs: [
       ...CONTACT_INFO.socialProfiles.map((profile) => profile.url),
@@ -252,7 +266,7 @@ export function buildRealEstateAgentSchema() {
       postalCode: CONTACT_INFO.address.postalCode,
       addressCountry: CONTACT_INFO.address.country,
     },
-    areaServed: CONTACT_INFO.serviceAreas,
+    areaServed: [...SILVERSTONE_AREA_SERVED],
     openingHoursSpecification: buildOpeningHoursSpecification(),
     openingHours: `Mo-Su ${CONTACT_INFO.businessHours.opens}-${CONTACT_INFO.businessHours.closes}`,
     ...(CONTACT_INFO.gbpAttributes.womenOwned ? { additionalType: 'https://schema.org/WomenOwnedBusiness' } : {}),
@@ -306,7 +320,7 @@ export function buildPersonSchema() {
     url: buildCanonical('/agent'),
     email: CONTACT_INFO.email,
     telephone: CONTACT_INFO.phone.display,
-    worksFor: { '@id': SCHEMA_IDS.organization },
+    worksFor: { '@id': SCHEMA_IDS.brokerage },
     affiliation: { '@id': SCHEMA_IDS.agent },
     address: {
       '@type': 'PostalAddress',
@@ -320,11 +334,14 @@ export function buildPersonSchema() {
   }
 }
 
-/** LocalBusiness alias @id for GBP-aligned business entity. */
+/**
+ * GBP-aligned LocalBusiness only (not a second RealEstateAgent).
+ * Agent identity lives on #agent; this node holds the brand NAP listing.
+ */
 export function buildBusinessEntitySchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['RealEstateAgent', 'LocalBusiness'],
+    '@type': 'LocalBusiness',
     '@id': SCHEMA_IDS.business,
     name: CONTACT_INFO.businessName,
     url: CONTACT_INFO.website.url,
@@ -343,9 +360,10 @@ export function buildBusinessEntitySchema() {
     },
     geo: buildGeoCoordinates(),
     openingHoursSpecification: buildOpeningHoursSpecification(),
-    areaServed: 'Silverstone Ranch, Las Vegas, NV 89131',
+    areaServed: [...SILVERSTONE_AREA_SERVED],
     employee: { '@id': SCHEMA_IDS.person },
-    parentOrganization: { '@id': SCHEMA_IDS.organization },
+    parentOrganization: { '@id': SCHEMA_IDS.brokerage },
+    brand: { '@id': SCHEMA_IDS.organization },
   }
 }
 

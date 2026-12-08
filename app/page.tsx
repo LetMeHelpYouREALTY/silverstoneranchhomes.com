@@ -253,7 +253,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <SilverstoneServicesSection limit={6} />
+      <SilverstoneServicesSection />
 
       <ServicesLocationConversion />
 

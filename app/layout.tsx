@@ -16,6 +16,7 @@ import { buildPageTitle } from '@/lib/metadata'
 import { absoluteMediaUrl } from '@/lib/media'
 import { GA_MEASUREMENT_ID } from '@/lib/analytics'
 import {
+  buildBrokerageSchema,
   buildBusinessEntitySchema,
   buildOrganizationSchema,
   buildPersonSchema,
@@ -112,6 +113,7 @@ export default function RootLayout({
         <SeoJsonLd
           id="global-schema"
           data={[
+            buildBrokerageSchema(),
             buildOrganizationSchema(),
             buildWebSiteSchema(),
             buildRealEstateAgentSchema(),
