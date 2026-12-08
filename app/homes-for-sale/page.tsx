@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildPageTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { buildFaqSchema, buildRealEstateListingItemList, buildServiceSchema, buildWebPageSchema, buildAction } from '@/lib/seo'
@@ -15,21 +15,21 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
-  title: 'Silverstone Ranch Homes for Sale | 89131 Listings',
+  title: seoAbsoluteTitle('Silverstone Ranch Real Estate | Homes for Sale Las Vegas'),
   description:
-    `Browse Silverstone Ranch homes for sale in Las Vegas 89131. ${MARKET_SNAPSHOT.reportMonth} market stats, guard-gated enclaves, and buyer concierge from ${CONTACT_INFO.agentName} REALTOR®.`,
+    `Silverstone Ranch real estate in Las Vegas NV 89131—homes for sale, ${MARKET_SNAPSHOT.reportMonth} market stats, guard-gated enclaves, and buyer concierge from ${CONTACT_INFO.agentName} REALTOR®.`,
   alternates: {
     canonical: '/homes-for-sale',
   },
   openGraph: withShareImage(
     {
-      title: buildPageTitle('Homes for Sale | Curated Listings & Buyer Guide'),
+      title: 'Silverstone Ranch Real Estate | Homes for Sale Las Vegas',
       description:
-        'Explore guard-gated Silverstone Ranch listings, buyer resources, and concierge support for relocation and luxury purchases.',
+        'Browse Silverstone Ranch real estate listings in Las Vegas 89131—live MLS inventory, enclave guides, and tours with Dr. Jan Duffy.',
       url: `${CONTACT_INFO.website.base}/homes-for-sale`,
       type: 'website',
     },
-    'Homes for sale in Silverstone Ranch',
+    'Silverstone Ranch real estate homes for sale',
   ),
 }
 
@@ -62,9 +62,9 @@ export default async function HomesForSalePage() {
   const path = '/homes-for-sale'
   const pageSchema = buildWebPageSchema({
     path,
-    name: 'Homes for Sale | Silverstone Ranch',
+    name: 'Silverstone Ranch Real Estate | Homes for Sale',
     description:
-      'Curated Silverstone Ranch listings with market stats, community insights, and concierge buyer support from Dr. Jan Duffy.',
+      'Silverstone Ranch real estate in Las Vegas 89131—curated homes for sale, market stats, enclave insights, and concierge buyer support from Dr. Jan Duffy.',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Homes for Sale', path },
@@ -74,22 +74,22 @@ export default async function HomesForSalePage() {
   const faqSchema = buildFaqSchema(path, HOMES_FOR_SALE_FAQS.map((f) => ({ question: f.question, answer: f.answer })))
 
   const buyerServiceSchema = buildServiceSchema({
-    name: 'Silverstone Ranch Buyer Representation',
+    name: 'Silverstone Ranch Real Estate Buyer Representation',
     description:
-      'Concierge buyer representation for guard-gated and non-gated Silverstone Ranch homes in ZIP 89131—including tours, offer strategy, and HOA disclosure review.',
+      'Silverstone Ranch real estate buyer representation for guard-gated and non-gated homes in ZIP 89131—including tours, offer strategy, and HOA disclosure review.',
     serviceType: ['BuyerRepresentation'],
     actions: [
       buildAction({
         type: 'ScheduleAction',
         name: 'Book a Silverstone Ranch Tour',
-        target: `${CONTACT_INFO.website.base}/book-tour`,
+        target: CONTACT_INFO.chat.url,
       }),
     ],
   })
 
   const listingItemList = buildRealEstateListingItemList({
     path,
-    name: 'Silverstone Ranch Homes for Sale',
+    name: 'Silverstone Ranch Real Estate — Homes for Sale',
     listings: listingSchemaEntries,
   })
 
@@ -109,13 +109,14 @@ export default async function HomesForSalePage() {
         />
         <div className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Homes For Sale in Silverstone Ranch
+            Silverstone Ranch Real Estate — Homes for Sale
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Browse live MLS listings in Silverstone Ranch and Centennial Hills (ZIP {MARKET_SNAPSHOT.zipCode}).
+          <p className="speakable-answer text-lg text-gray-600 max-w-2xl mx-auto">
+            Silverstone Ranch real estate in Las Vegas (ZIP {MARKET_SNAPSHOT.zipCode}): browse live MLS listings across
+            guard-gated and non-gated enclaves.
             {liveListings.length > 0
-              ? ` ${liveListings.length} active listing${liveListings.length === 1 ? '' : 's'} from Dr. Jan Duffy's RealScout feed.`
-              : ' Contact Dr. Jan Duffy for pocket listings and coming-soon inventory.'}
+              ? ` ${liveListings.length} active listing${liveListings.length === 1 ? '' : 's'} from ${CONTACT_INFO.agentName}'s RealScout feed.`
+              : ` Contact ${CONTACT_INFO.agentName} for pocket listings and coming-soon inventory.`}
           </p>
         </div>
 

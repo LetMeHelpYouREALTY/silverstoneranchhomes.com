@@ -12,7 +12,6 @@ import { CalendlySchedulingSection } from '@/components/calendly/CalendlySchedul
 import { GbpLocalBar } from '@/components/GbpLocalBar'
 import { RouteHeadingBanner } from '@/components/RouteHeadingBanner'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildPageTitle } from '@/lib/metadata'
 import { absoluteMediaUrl } from '@/lib/media'
 import { GA_MEASUREMENT_ID } from '@/lib/analytics'
 import {
@@ -47,11 +46,12 @@ export const metadata: Metadata = {
     template: `%s | ${CONTACT_INFO.businessName}`,
   },
   description:
-    'Luxury Silverstone Ranch real estate in Las Vegas NV 89131—guard-gated enclaves, HOA counsel, golf disclosures, and hyperlocal representation from Dr. Jan Duffy.',
+    'Silverstone Ranch homes in Las Vegas NV 89131—live listings, guard-gated enclaves, HOA counsel, and golf disclosures with Dr. Jan Duffy REALTOR®.',
   authors: [{ name: CONTACT_INFO.agentName }],
   keywords: [
     'Silverstone Ranch',
     'Silverstone Ranch Las Vegas',
+    'Silverstone Ranch real estate',
     'Silverstone Ranch homes for sale',
     'Silverstone Ranch REALTOR',
     'The Palms Silverstone Ranch',
@@ -63,9 +63,9 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: buildPageTitle('Luxury Homes in Silverstone Ranch'),
+    title: 'Silverstone Ranch Las Vegas Homes | Dr. Jan Duffy',
     description:
-      'Buy or sell inside Silverstone Ranch—enclave matching, guard-gate tours, and disclosure-aware pricing with Dr. Jan Duffy.',
+      'Find Silverstone Ranch homes in Las Vegas 89131—enclave matching, guard-gate tours, and village comps with Dr. Jan Duffy.',
     type: 'website',
     locale: 'en_US',
     siteName: CONTACT_INFO.businessName,
@@ -75,15 +75,15 @@ export const metadata: Metadata = {
         url: absoluteMediaUrl('hero-guard-gated'),
         width: 1920,
         height: 1080,
-        alt: 'Guard-gated Silverstone Ranch home with desert landscaping in Northwest Las Vegas',
+        alt: 'Silverstone Ranch homes in Las Vegas NV 89131',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: buildPageTitle('Silverstone Ranch Luxury Real Estate'),
+    title: 'Silverstone Ranch Las Vegas Homes | Dr. Jan Duffy',
     description:
-      'Hyperlocal Silverstone Ranch guidance—gated enclaves, HOA packets, and golf-course disclosures from Dr. Jan Duffy.',
+      'Silverstone Ranch real estate in Las Vegas 89131—listings, enclaves, HOA packets, and golf disclosures from Dr. Jan Duffy.',
     images: [absoluteMediaUrl('hero-guard-gated')],
     site: CONTACT_INFO.website.url,
   },

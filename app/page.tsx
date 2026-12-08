@@ -22,7 +22,7 @@ import {
   buildWebPageSchema,
 } from '@/lib/seo'
 import { CONTACT_INFO } from '@/lib/contact-info'
-import { buildPageTitle, seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
+import { seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
 import { absoluteMediaUrl } from '@/lib/media'
 import { HOMEPAGE_FAQS } from '@/lib/hyperlocal-faqs'
 import { MARKET_SNAPSHOT } from '@/lib/market-data'
@@ -35,17 +35,17 @@ import {
 } from '@/lib/realscout/fetch-listings'
 
 export const metadata: Metadata = {
-  title: seoAbsoluteTitle('Silverstone Ranch Luxury Homes | Dr. Jan Duffy'),
+  title: seoAbsoluteTitle('Silverstone Ranch Las Vegas Homes | Dr. Jan Duffy'),
   description:
-    'Luxury Silverstone Ranch real estate in Las Vegas NV 89131—guard-gate tours, enclave matching, HOA counsel, and golf disclosures with Dr. Jan Duffy.',
+    'Silverstone Ranch homes in Las Vegas NV 89131—live listings, guard-gated enclaves, HOA guidance, and golf disclosures with Dr. Jan Duffy REALTOR®. Call (702) 500-1530.',
   alternates: {
     canonical: '/',
   },
   openGraph: withShareImage(
     {
-    title: buildPageTitle('Luxury Homes Inside Silverstone Ranch'),
+    title: 'Silverstone Ranch Las Vegas Homes | Dr. Jan Duffy',
     description:
-      'Buy or sell inside Silverstone Ranch only—gated enclaves, village HOA stacks, and disclosure-aware pricing from Dr. Jan Duffy REALTOR®.',
+      'Find Silverstone Ranch homes in Las Vegas 89131. Enclave matching, gate logistics, and village comps with Dr. Jan Duffy REALTOR®.',
     url: CONTACT_INFO.website.url,
     type: 'website',
     images: [
@@ -53,11 +53,11 @@ export const metadata: Metadata = {
         url: absoluteMediaUrl('hero-guard-gated'),
         width: 1920,
         height: 1080,
-        alt: 'Guard-gated Silverstone Ranch home in Northwest Las Vegas',
+        alt: 'Silverstone Ranch homes in Las Vegas NV 89131',
       },
     ],
   },
-    'Live in Silverstone Ranch, Northwest Las Vegas',
+    'Silverstone Ranch homes in Las Vegas, NV',
   ),
 }
 
@@ -89,9 +89,9 @@ export default async function HomePage() {
   const path = '/'
   const pageSchema = buildWebPageSchema({
     path,
-    name: CONTACT_INFO.businessName,
+    name: 'Silverstone Ranch Las Vegas Homes | Dr. Jan Duffy',
     description:
-      'Silverstone Ranch luxury real estate in Las Vegas NV 89131—guard-gated enclaves, village HOA counsel, and golf-course disclosures with Dr. Jan Duffy.',
+      'Silverstone Ranch homes in Las Vegas NV 89131—live listings, guard-gated enclaves, village HOA counsel, and golf-course disclosures with Dr. Jan Duffy.',
   })
 
   const listingItemList =
@@ -171,12 +171,13 @@ export default async function HomePage() {
               Silverstone Ranch · Las Vegas NV 89131 · {MARKET_SNAPSHOT.reportMonth}
             </p>
             <h1 className="mb-6 font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
-              Silverstone Ranch luxury homes with hyperlocal representation
+              Silverstone Ranch homes in Las Vegas, NV
             </h1>
             <p className="speakable-answer mb-8 max-w-2xl text-lg leading-relaxed text-stone-700">
-              This site covers <strong className="font-semibold text-ink">Silverstone Ranch only</strong>—guard-gated
-              Palms and Silverlake, non-gated villages, HOA stacks, and golf-course disclosures. {CONTACT_INFO.agentName}{' '}
-              coordinates gate access, enclave matching, and pricing that reflects village comps—not metro averages.
+              Looking for <strong className="font-semibold text-ink">Silverstone Ranch</strong> in Las Vegas? This site
+              covers that community only—guard-gated Palms and Silverlake, non-gated villages, HOA stacks, and
+              golf-course disclosures. {CONTACT_INFO.agentName} coordinates gate access, enclave matching, and pricing
+              that reflects village comps—not metro averages.
             </p>
             <div className="grid gap-4 sm:grid-cols-3">
               {communityStats.map((item) => (

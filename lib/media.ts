@@ -409,8 +409,8 @@ export type RouteHero = {
 }
 
 const EXACT_ROUTE_HEROES: Record<string, RouteHero> = {
-  '/': { mediaId: 'hero-guard-gated', heading: 'Live in Silverstone Ranch, Northwest Las Vegas' },
-  '/homes-for-sale': { mediaId: 'hero-listings-kitchen', heading: 'Homes for sale in Silverstone Ranch' },
+  '/': { mediaId: 'hero-guard-gated', heading: 'Silverstone Ranch homes in Las Vegas, NV' },
+  '/homes-for-sale': { mediaId: 'hero-listings-kitchen', heading: 'Silverstone Ranch real estate homes for sale' },
   '/amenities': { mediaId: 'hero-amenities-pool', heading: 'Silverstone Ranch amenities and lifestyle' },
   '/map': { mediaId: 'hero-map-location', heading: 'Silverstone Ranch location and map' },
   '/contact': { mediaId: 'hero-contact-office', heading: 'Contact Dr. Jan Duffy at Silverstone Ranch' },
