@@ -5,6 +5,7 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
 import { buildWebPageSchema } from '@/lib/seo'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 const path = '/resources/las-vegas-hoa'
 
@@ -97,9 +98,9 @@ export default function LasVegasHoaIndexPage() {
             ← All resources
           </Link>
           {' · '}
-          <Link href="/contact" className="text-blue-600 font-medium hover:underline">
+          <CalendlyPopupLink className="text-blue-600 font-medium hover:underline">
             Contact for document review
-          </Link>
+          </CalendlyPopupLink>
         </p>
       </div>
     </div>

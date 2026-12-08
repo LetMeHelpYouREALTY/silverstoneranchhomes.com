@@ -5,6 +5,7 @@ import { buildPageTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
 import { SectionHeading } from '@/components/SectionHeading'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
   title: 'Environmental Risk Assessment | 30-Year Outlook',
@@ -537,12 +538,9 @@ export default function EnvironmentalRiskPage() {
             >
               Review Buyer Due Diligence Checklist
             </Link>
-            <Link
-              href="/request-info"
-              className="px-6 py-3 bg-emerald-500 text-white border-2 border-white rounded-lg font-semibold hover:bg-emerald-400 transition-all text-center"
-            >
+            <CalendlyPopupLink className="px-6 py-3 bg-emerald-500 text-white border-2 border-white rounded-lg font-semibold hover:bg-emerald-400 transition-all text-center">
               Request Environmental Consult
-            </Link>
+            </CalendlyPopupLink>
             <a
               href={`tel:${CONTACT_INFO.phone.tel}`}
               className="px-6 py-3 bg-transparent border-2 border-white rounded-lg font-semibold hover:bg-white/10 transition-all text-center"

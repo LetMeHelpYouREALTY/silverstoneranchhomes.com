@@ -14,6 +14,7 @@ import {
 } from '@/lib/seo'
 import { AGENT_FAQS } from '@/lib/hyperlocal-faqs'
 import { SectionHeading } from '@/components/SectionHeading'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
   title: buildHyperlocalTitle('Silverstone Ranch REALTOR® Profile'),
@@ -721,18 +722,12 @@ export default function AgentPage() {
             tailored strategy, curated resources, and concierge coordination across Centennial Hills.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/book-tour"
-              className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl font-semibold text-center"
-            >
+            <CalendlyPopupLink event="showing" className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl font-semibold text-center">
               Schedule a Consultation
-            </Link>
-            <Link
-              href="/request-info"
-              className="px-8 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-lg hover:bg-blue-50 transition-all font-semibold text-center"
-            >
+            </CalendlyPopupLink>
+            <CalendlyPopupLink className="px-8 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-lg hover:bg-blue-50 transition-all font-semibold text-center">
               Request Relocation Kit
-            </Link>
+            </CalendlyPopupLink>
           </div>
         </section>
 

@@ -7,6 +7,7 @@ import { CONTACT_INFO } from '@/lib/contact-info'
 import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/metadata'
 import { RESOURCES_FAQS } from '@/lib/hyperlocal-faqs'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 const path = '/resources'
 const faqs = RESOURCES_FAQS.map((f) => ({ question: f.question, answer: f.answer }))
@@ -115,9 +116,9 @@ export default function ResourcesPage() {
 
         <p className="mt-10 text-sm text-gray-600">
           Questions?{' '}
-          <Link href="/contact" className="font-medium text-blue-600 hover:underline">
+          <CalendlyPopupLink className="font-medium text-blue-600 hover:underline">
             Contact {CONTACT_INFO.businessName}
-          </Link>
+          </CalendlyPopupLink>
           .
         </p>
       </div>

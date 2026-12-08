@@ -7,6 +7,7 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
 import { MARKET_INSIGHTS_FAQS } from '@/lib/hyperlocal-faqs'
 import { MARKET_SNAPSHOT } from '@/lib/market-data'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 const path = '/market-insights'
 const canonicalUrl = `${CONTACT_INFO.website.base}${path}`
@@ -308,12 +309,9 @@ export default function MarketInsightsPage() {
                 {MARKET_SNAPSHOT.sourceName} · {MARKET_SNAPSHOT.windowLabel}
               </p>
             </div>
-            <Link
-              href="/request-info"
-              className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl"
-            >
+            <CalendlyPopupLink className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl">
               Request Comparable Sales Report
-            </Link>
+            </CalendlyPopupLink>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {windowHighlights.map((item) => (

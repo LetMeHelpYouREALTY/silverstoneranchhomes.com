@@ -212,13 +212,13 @@ export default function ContactPageClient({ faqs }: ContactPageClientProps) {
             home valuation
           </Link>
           ,{' '}
-          <Link href="/book-tour" className="text-blue-600 hover:underline">
+          <CalendlyPopupLink event="showing" className="text-blue-600 hover:underline">
             book a tour
-          </Link>
+          </CalendlyPopupLink>
           , or{' '}
-          <Link href="/request-info" className="text-blue-600 hover:underline">
+          <CalendlyPopupLink className="text-blue-600 hover:underline">
             request info
-          </Link>
+          </CalendlyPopupLink>
           .
         </p>
       </div>

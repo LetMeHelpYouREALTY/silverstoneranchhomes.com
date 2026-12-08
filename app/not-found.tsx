@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export default function NotFound() {
   return (
@@ -30,18 +31,18 @@ export default function NotFound() {
             <Link href="/home-valuation" className="text-blue-600 hover:text-blue-700">
               Home Valuation
             </Link>
-            <Link href="/request-info" className="text-blue-600 hover:text-blue-700">
+            <CalendlyPopupLink className="text-blue-600 hover:text-blue-700">
               Request Info
-            </Link>
+            </CalendlyPopupLink>
             <Link href="/photos" className="text-blue-600 hover:text-blue-700">
               Photos
             </Link>
             <Link href="/agent" className="text-blue-600 hover:text-blue-700">
               Agent
             </Link>
-            <Link href="/contact" className="text-blue-600 hover:text-blue-700">
+            <CalendlyPopupLink className="text-blue-600 hover:text-blue-700">
               Contact
-            </Link>
+            </CalendlyPopupLink>
           </div>
         </div>
       </div>

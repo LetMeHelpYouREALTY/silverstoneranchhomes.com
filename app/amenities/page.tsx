@@ -8,6 +8,7 @@ import { HeadingVisual } from '@/components/HeadingVisual'
 import { headingMediaFromText } from '@/lib/media'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
 import { AMENITIES_FAQS } from '@/lib/hyperlocal-faqs'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 const coreAmenities = [
   {
@@ -332,18 +333,12 @@ export default function AmenitiesPage() {
               conveniences. Dr. Duffy also introduces you to HOA representatives and preferred service vendors.
             </p>
             <div className="flex flex-col gap-3">
-              <Link
-                href="/book-tour"
-                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
-              >
+              <CalendlyPopupLink event="showing" className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition">
                 Schedule a Community Tour
-              </Link>
-              <Link
-                href="/request-info"
-                className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"
-              >
+              </CalendlyPopupLink>
+              <CalendlyPopupLink className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition">
                 Download Amenity Map
-              </Link>
+              </CalendlyPopupLink>
             </div>
           </aside>
         </div>
@@ -409,12 +404,9 @@ export default function AmenitiesPage() {
               Dr. Jan Duffy coordinates resale demand letters, status certificates, and architectural guidelines for buyers
               and sellers—ensuring smooth contingencies and on-time closings.
             </p>
-            <Link
-              href="/request-info"
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
-            >
+            <CalendlyPopupLink className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition">
               Request HOA Documentation Support
-            </Link>
+            </CalendlyPopupLink>
           </aside>
         </div>
       </section>
@@ -534,12 +526,9 @@ export default function AmenitiesPage() {
             support across lending, staging, and contract negotiations.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Link
-              href="/book-tour"
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
-            >
+            <CalendlyPopupLink event="showing" className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition">
               Schedule Amenities Tour
-            </Link>
+            </CalendlyPopupLink>
             <Link
               href="/homes-for-sale"
               className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"

@@ -17,7 +17,8 @@ export const CONTACT_INFO = {
   email: 'DrDuffySells@SilverStoneRanchHomes.com',
   chat: {
     label: 'Chat',
-    url: '/request-info#chat',
+    /** Prefer CalendlyPopupLink in UI; URL kept for schema/PotentialAction fallbacks. */
+    url: 'https://calendly.com/drjanduffy/dr-duffy-private-15-min-conversation',
   },
   website: {
     url: 'https://www.silverstoneranchhomes.com/',

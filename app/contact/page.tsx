@@ -57,7 +57,7 @@ export default function ContactPage() {
       buildAction({
         type: 'ScheduleAction',
         name: 'Chat with Concierge',
-        target: `${CONTACT_INFO.website.base}${CONTACT_INFO.chat.url}`,
+        target: CONTACT_INFO.chat.url,
       }),
     ],
   })

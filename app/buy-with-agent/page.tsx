@@ -6,6 +6,7 @@ import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/meta
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildHowToSchema, buildWebPageSchema } from '@/lib/seo'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 const path = '/buy-with-agent'
 const canonicalUrl = `${CONTACT_INFO.website.base}${path}`
@@ -724,18 +725,12 @@ export default function BuyWithAgentPage() {
               <p>• Trusted lender, inspector, and contractor introductions</p>
             </div>
             <div className="space-y-4">
-              <Link
-                href="/request-info"
-                className="block text-center px-6 py-3 bg-white text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl"
-              >
+              <CalendlyPopupLink className="block text-center px-6 py-3 bg-white text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl">
                 Request Buyer Strategy Session
-              </Link>
-              <Link
-                href="/book-tour"
-                className="block text-center px-6 py-3 bg-blue-500 text-white border-2 border-white rounded-lg font-semibold hover:bg-blue-400 transition-all"
-              >
+              </CalendlyPopupLink>
+              <CalendlyPopupLink event="showing" className="block text-center px-6 py-3 bg-blue-500 text-white border-2 border-white rounded-lg font-semibold hover:bg-blue-400 transition-all">
                 Schedule a Private Tour
-              </Link>
+              </CalendlyPopupLink>
               <a
                 href={`tel:${CONTACT_INFO.phone.tel}`}
                 className="block text-center px-6 py-3 bg-transparent border-2 border-white rounded-lg font-semibold hover:bg-white/10 transition-all"

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { MapPin, Navigation, Home, KeyRound, GraduationCap, Phone, Calendar, MessageCircle } from 'lucide-react'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { HeadingVisual } from '@/components/HeadingVisual'
 import { SectionHeading } from '@/components/SectionHeading'
@@ -71,7 +72,6 @@ export function ServicesLocationConversion() {
                     { href: '/map', label: 'Interactive map', icon: Navigation },
                     { href: '/neighborhoods', label: 'Enclave directory' },
                     { href: '/silverstone-ranch', label: 'Community hub' },
-                    { href: '/contact', label: 'Office & directions' },
                   ].map((item) => (
                     <li key={item.href}>
                       <Link
@@ -83,6 +83,11 @@ export function ServicesLocationConversion() {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <CalendlyPopupLink className="inline-flex items-center gap-1.5 border border-stone-300 bg-background px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition hover:border-ink">
+                      Office & directions
+                    </CalendlyPopupLink>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -107,9 +112,9 @@ export function ServicesLocationConversion() {
                         <Link href="/homes-for-sale" className="text-sm font-semibold text-ink underline underline-offset-4">
                           View homes for sale →
                         </Link>
-                        <Link href="/book-tour" className="text-sm font-semibold text-ink underline underline-offset-4">
+                        <CalendlyPopupLink event="showing" className="text-sm font-semibold text-ink underline underline-offset-4">
                           Book a tour →
-                        </Link>
+                        </CalendlyPopupLink>
                       </div>
                     </div>
                   </li>
@@ -145,20 +150,17 @@ export function ServicesLocationConversion() {
                   </li>
                 </ul>
                 <div className="mt-8 flex flex-wrap gap-3 border-t border-stone-200 pt-6">
-                  <Link
-                    href="/request-info"
-                    className="inline-flex items-center justify-center gap-2 bg-ink px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-sage"
-                  >
+                  <CalendlyPopupLink className="inline-flex items-center justify-center gap-2 bg-ink px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-sage">
                     <MessageCircle className="h-4 w-4" aria-hidden />
                     Request community info
-                  </Link>
-                  <Link
-                    href="/book-tour"
+                  </CalendlyPopupLink>
+                  <CalendlyPopupLink
+                    event="showing"
                     className="inline-flex items-center justify-center gap-2 border border-ink px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-stone"
                   >
                     <Calendar className="h-4 w-4" aria-hidden />
                     Schedule a tour
-                  </Link>
+                  </CalendlyPopupLink>
                 </div>
               </div>
             </div>

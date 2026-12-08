@@ -9,6 +9,7 @@ import { SCHOOLS_FAQS } from '@/lib/hyperlocal-faqs'
 import { ASSIGNED_SCHOOLS } from '@/lib/market-data'
 import { SectionHeading } from '@/components/SectionHeading'
 import { HeadingVisual } from '@/components/HeadingVisual'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
   title: buildHyperlocalTitle('Silverstone Ranch Schools Guide'),
@@ -147,12 +148,9 @@ export default function SchoolsPage() {
             <li>District program lists and enrollment contacts</li>
             <li>Introduction to school administrators and PTA contacts</li>
           </ul>
-          <Link
-            href="/request-info"
-            className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
-          >
+          <CalendlyPopupLink className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
             Request School Information
-          </Link>
+          </CalendlyPopupLink>
         </div>
 
         <div className="bg-white rounded-lg shadow-xl p-8">
@@ -168,12 +166,9 @@ export default function SchoolsPage() {
         </div>
 
         <div className="mt-12 text-center">
-          <Link
-            href="/contact"
-            className="inline-block bg-gray-900 text-white px-8 py-3 rounded-lg hover:bg-gray-800 transition-colors font-semibold"
-          >
+          <CalendlyPopupLink className="inline-block bg-gray-900 text-white px-8 py-3 rounded-lg hover:bg-gray-800 transition-colors font-semibold">
             Contact Dr. Jan Duffy for School Information
-          </Link>
+          </CalendlyPopupLink>
         </div>
       </div>
     </div>

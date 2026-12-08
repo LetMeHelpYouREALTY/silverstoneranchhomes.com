@@ -26,6 +26,7 @@ import { buildPageTitle, seoAbsoluteTitle, withShareImage } from '@/lib/metadata
 import { absoluteMediaUrl } from '@/lib/media'
 import { HOMEPAGE_FAQS } from '@/lib/hyperlocal-faqs'
 import { MARKET_SNAPSHOT } from '@/lib/market-data'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import {
   fetchHyperlocalListingCount,
   fetchSilverstoneListings,
@@ -138,7 +139,7 @@ export default async function HomePage() {
         buildAction({
           type: 'ContactAction',
           name: 'Request Community Information',
-          target: `${CONTACT_INFO.website.base}/request-info`,
+          target: CONTACT_INFO.chat.url,
         }),
       ],
     }),
@@ -187,12 +188,9 @@ export default async function HomePage() {
               ))}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/book-tour"
-                className="inline-flex items-center justify-center bg-ink px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-sage"
-              >
+              <CalendlyPopupLink event="showing" className="inline-flex items-center justify-center bg-ink px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-sage">
                 Schedule a private tour
-              </Link>
+              </CalendlyPopupLink>
               <Link
                 href="/homes-for-sale"
                 className="inline-flex items-center justify-center border border-ink px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-white"
@@ -524,12 +522,9 @@ export default async function HomePage() {
               introductions, and an action plan that maximizes the next 30, 60, and 90 days of your home search.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link
-                href="/request-info"
-                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
-              >
+              <CalendlyPopupLink className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition">
                 Request Your Relocation Kit
-              </Link>
+              </CalendlyPopupLink>
               <Link
                 href="/buyers-checklist"
                 className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"

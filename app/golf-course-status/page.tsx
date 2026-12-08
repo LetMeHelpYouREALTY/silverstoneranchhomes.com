@@ -5,6 +5,7 @@ import { buildPageTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
   title: 'Golf Course Status & Redevelopment Updates',
@@ -442,24 +443,18 @@ export default function GolfCourseStatusPage() {
                 </p>
               </div>
               <div className="flex flex-col gap-3 md:items-end">
-                <Link
-                  href="/request-info"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
-                >
+                <CalendlyPopupLink className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
                   Get Golf Course Alerts
-                </Link>
+                </CalendlyPopupLink>
                 <Link
                   href="/buyers-checklist"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
                 >
                   Download Due Diligence Checklist
                 </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
+                <CalendlyPopupLink className="inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
                   Discuss Buyer Strategy with Dr. Duffy
-                </Link>
+                </CalendlyPopupLink>
               </div>
             </div>
           </section>

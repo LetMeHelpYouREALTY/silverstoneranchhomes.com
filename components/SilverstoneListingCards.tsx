@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import type { SilverstoneListing } from '@/lib/realscout/types'
 import { CONTACT_INFO } from '@/lib/contact-info'
 
@@ -17,12 +17,12 @@ export function SilverstoneListingCards({ listings }: SilverstoneListingCardsPro
           No active Silverstone Ranch (89131) listings are showing in the MLS feed right now. Contact{' '}
           {CONTACT_INFO.agentName} for pocket listings and coming-soon inventory.
         </p>
-        <Link
-          href="/book-tour"
+        <CalendlyPopupLink
+          event="showing"
           className="inline-flex rounded-full bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
         >
           Schedule a private tour
-        </Link>
+        </CalendlyPopupLink>
       </div>
     )
   }

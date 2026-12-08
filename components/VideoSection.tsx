@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import { SectionHeading } from '@/components/SectionHeading'
 import { hasWatchableVideo, YOUTUBE_EMBED_URL } from '@/lib/video-config'
 
@@ -35,12 +35,12 @@ export default function VideoSection() {
               ? 'Watch the community tour, then schedule a live walk-through of signature residences, parks, and neighborhood amenities.'
               : 'Schedule a live virtual or private in-person tour of Silverstone Ranch residences, parks, and neighborhood amenities.'}
           </p>
-          <Link
-            href="/book-tour"
+          <CalendlyPopupLink
+            event="showing"
             className="inline-block rounded-lg bg-blue-600 px-6 py-3 text-white transition-colors hover:bg-blue-700"
           >
             Schedule a Live Virtual Tour
-          </Link>
+          </CalendlyPopupLink>
         </div>
       </div>
     </section>

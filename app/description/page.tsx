@@ -6,6 +6,7 @@ import { buildPageTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
 import { SectionHeading } from '@/components/SectionHeading'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
   title: 'Community Description | Lifestyle Overview',
@@ -349,12 +350,9 @@ export default function DescriptionPage() {
             giving her clients a decisive advantage.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/request-info"
-              className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 font-semibold"
-            >
+            <CalendlyPopupLink className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 font-semibold">
               Request Community Consultation
-            </Link>
+            </CalendlyPopupLink>
             <a
               href={`tel:${CONTACT_INFO.phone.tel}`}
               className="px-8 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-lg hover:bg-blue-50 transition-all font-semibold text-center"

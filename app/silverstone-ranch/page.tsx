@@ -8,6 +8,7 @@ import { SilverstoneListingCards } from '@/components/SilverstoneListingCards'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
 import { HOA_FEES, MARKET_SNAPSHOT } from '@/lib/market-data'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import {
   fetchHyperlocalListingCount,
   fetchSilverstoneListings,
@@ -367,18 +368,12 @@ export default async function SilverstoneRanchPage() {
                 amenities, and upcoming commercial additions to the Centennial Hills corridor.
               </p>
               <div className="flex flex-col gap-3">
-                <Link
-                  href="/book-tour"
-                  className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
-                >
+                <CalendlyPopupLink event="showing" className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition">
                   Schedule a Community Tour
-                </Link>
-                <Link
-                  href="/request-info"
-                  className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"
-                >
+                </CalendlyPopupLink>
+                <CalendlyPopupLink className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition">
                   Download the Amenity Map
-                </Link>
+                </CalendlyPopupLink>
               </div>
             </aside>
           </div>
@@ -601,24 +596,18 @@ export default async function SilverstoneRanchPage() {
                 negotiations so you can focus on selecting the right property.
               </p>
               <div className="flex flex-col gap-3">
-                <Link
-                  href="/request-info"
-                  className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
-                >
+                <CalendlyPopupLink className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition">
                   Request Your Strategy Session
-                </Link>
+                </CalendlyPopupLink>
                 <Link
                   href="/buyers-checklist"
                   className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"
                 >
                   Download the Buyer Checklist
                 </Link>
-                <Link
-                  href="/book-tour"
-                  className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"
-                >
+                <CalendlyPopupLink event="showing" className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
                   Schedule a Community Tour
-                </Link>
+                </CalendlyPopupLink>
               </div>
             </aside>
           </div>

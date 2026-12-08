@@ -6,6 +6,7 @@ import { buildHyperlocalTitle, buildPageTitle, withShareImage } from '@/lib/meta
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildHowToSchema, buildWebPageSchema } from '@/lib/seo'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 const path = '/sell-with-agent'
 const canonicalUrl = `${CONTACT_INFO.website.base}${path}`
@@ -676,12 +677,9 @@ export default function SellWithAgentPage() {
               >
                 Get Your Home Valuation
               </Link>
-              <Link
-                href="/request-info"
-                className="block text-center px-6 py-3 bg-green-500 text-white border-2 border-white rounded-lg font-semibold hover:bg-green-400 transition-all"
-              >
+              <CalendlyPopupLink className="block text-center px-6 py-3 bg-green-500 text-white border-2 border-white rounded-lg font-semibold hover:bg-green-400 transition-all">
                 Request Listing Consultation
-              </Link>
+              </CalendlyPopupLink>
               <a
                 href={`tel:${CONTACT_INFO.phone.tel}`}
                 className="block text-center px-6 py-3 bg-transparent border-2 border-white rounded-lg font-semibold hover:bg-white/10 transition-all"

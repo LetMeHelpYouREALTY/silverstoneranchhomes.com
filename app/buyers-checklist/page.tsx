@@ -5,6 +5,7 @@ import { buildPageTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { buildFaqSchema, buildHowToSchema, buildWebPageSchema } from '@/lib/seo'
 import { SectionHeading } from '@/components/SectionHeading'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
   title: 'Buyer Checklist | Due Diligence & Closing Timeline',
@@ -404,18 +405,12 @@ export default function BuyersChecklistPage() {
               ))}
             </div>
             <div className="space-y-4">
-              <Link
-                href="/request-info"
-                className="block text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl"
-              >
+              <CalendlyPopupLink className="block text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl">
                 Request Buyer Toolkit Access
-              </Link>
-              <Link
-                href="/book-tour"
-                className="block text-center px-6 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-all"
-              >
+              </CalendlyPopupLink>
+              <CalendlyPopupLink event="showing" className="block text-center px-6 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-all">
                 Schedule Property Tours
-              </Link>
+              </CalendlyPopupLink>
               <a
                 href={`tel:${CONTACT_INFO.phone.tel}`}
                 className="block text-center px-6 py-3 bg-transparent border-2 border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-all"

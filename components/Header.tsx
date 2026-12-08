@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, X, Phone, MessageCircle, ChevronDown, Home, Calculator, Info, Building2, Image, FileText, DollarSign, Sparkles, MapPin, Video, User, Calendar, Shield, AlertTriangle, UserCheck, TrendingUp, ClipboardCheck, LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import GolfCourseAlert from './GolfCourseAlert'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import { CONTACT_INFO } from '@/lib/contact-info'
 
 type NavItem = 
@@ -42,7 +43,7 @@ const navItems: NavItem[] = [
     icon: Calculator,
     submenu: [
       { label: 'Home Valuation', href: '/home-valuation', icon: Calculator },
-      { label: 'Strategy Session', href: '/request-info', icon: Phone },
+      { label: 'Strategy Session', href: '#calendly-seller', icon: Phone },
       { label: 'Why List with Dr. Duffy', href: '/sell-with-agent', icon: TrendingUp },
     ],
   },
@@ -128,15 +129,24 @@ export default function Header() {
                       <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-200 py-2 animate-fade-in">
                         {item.submenu.map((subItem) => {
                           const SubIcon = subItem.icon
+                          const className = cn(
+                            'flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors',
+                            isActive(subItem.href) && 'bg-blue-50 text-blue-600 font-semibold',
+                          )
+                          if (subItem.href.startsWith('#calendly')) {
+                            return (
+                              <CalendlyPopupLink
+                                key={subItem.href}
+                                event={subItem.href.includes('seller') ? 'seller' : undefined}
+                                className={className}
+                              >
+                                <SubIcon className="h-4 w-4" />
+                                {subItem.label}
+                              </CalendlyPopupLink>
+                            )
+                          }
                           return (
-                            <Link
-                              key={subItem.href}
-                              href={subItem.href}
-                              className={cn(
-                                "flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors",
-                                isActive(subItem.href) && "bg-blue-50 text-blue-600 font-semibold"
-                              )}
-                            >
+                            <Link key={subItem.href} href={subItem.href} className={className}>
                               <SubIcon className="h-4 w-4" />
                               {subItem.label}
                             </Link>
@@ -169,20 +179,18 @@ export default function Header() {
 
           {/* Contact Buttons */}
           <div className="hidden lg:flex lg:items-center gap-3">
-            <Link
-              href="/request-info"
+            <CalendlyPopupLink
               className="flex items-center gap-2 rounded-lg border border-blue-100 bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50"
             >
               <Info className="h-4 w-4" />
               Request Info
-            </Link>
-            <Link
-              href={CONTACT_INFO.chat.url}
+            </CalendlyPopupLink>
+            <CalendlyPopupLink
               className="flex items-center gap-2 rounded-lg border border-blue-100 bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50"
             >
               <MessageCircle className="h-4 w-4" />
               {CONTACT_INFO.chat.label}
-            </Link>
+            </CalendlyPopupLink>
             <a
               href={`tel:${CONTACT_INFO.phone.tel}`}
               className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:from-blue-700 hover:to-blue-800 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
@@ -276,15 +284,29 @@ function MobileMenu({
                       <div className="ml-4 mt-1 space-y-1">
                         {item.submenu.map((subItem) => {
                           const SubIcon = subItem.icon
+                          const className = cn(
+                            'flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg',
+                            isActive(subItem.href) && 'bg-blue-50 text-blue-600 font-semibold',
+                          )
+                          if (subItem.href.startsWith('#calendly')) {
+                            return (
+                              <CalendlyPopupLink
+                                key={subItem.href}
+                                event={subItem.href.includes('seller') ? 'seller' : undefined}
+                                onAfterOpen={onClose}
+                                className={className}
+                              >
+                                <SubIcon className="h-4 w-4" />
+                                {subItem.label}
+                              </CalendlyPopupLink>
+                            )
+                          }
                           return (
                             <Link
                               key={subItem.href}
                               href={subItem.href}
                               onClick={onClose}
-                              className={cn(
-                                "flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg",
-                                isActive(subItem.href) && "bg-blue-50 text-blue-600 font-semibold"
-                              )}
+                              className={className}
                             >
                               <SubIcon className="h-4 w-4" />
                               {subItem.label}
@@ -315,22 +337,20 @@ function MobileMenu({
               }
               return null
             })}
-            <Link
-              href="/request-info"
-              onClick={onClose}
+            <CalendlyPopupLink
+              onAfterOpen={onClose}
               className="flex items-center gap-3 rounded-lg border border-blue-100 bg-white px-4 py-3 text-base font-semibold text-blue-700 hover:bg-blue-50"
             >
               <Info className="h-5 w-5" />
               Request Info
-            </Link>
-            <Link
-              href={CONTACT_INFO.chat.url}
-              onClick={onClose}
+            </CalendlyPopupLink>
+            <CalendlyPopupLink
+              onAfterOpen={onClose}
               className="flex items-center gap-3 rounded-lg border border-blue-100 bg-white px-4 py-3 text-base font-semibold text-blue-700 hover:bg-blue-50"
             >
               <MessageCircle className="h-5 w-5" />
               {CONTACT_INFO.chat.label}
-            </Link>
+            </CalendlyPopupLink>
             <a
               href={`tel:${CONTACT_INFO.phone.tel}`}
               className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3 text-base font-semibold text-white hover:from-blue-700 hover:to-blue-800 mt-4"

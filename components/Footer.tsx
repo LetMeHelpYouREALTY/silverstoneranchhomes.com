@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Phone, Mail, ExternalLink, MessageCircle, Linkedin, Facebook, Home, Calculator, Building2, Image as ImageIcon, MapPin, User, Calendar, FileText, Sparkles, DollarSign, Video, Info, Shield, AlertTriangle, UserCheck, TrendingUp, ClipboardCheck } from 'lucide-react'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { GoogleMapEmbed } from '@/components/GoogleMapEmbed'
 
@@ -52,10 +53,7 @@ export default function Footer() {
                   <div className="font-semibold text-sm break-all">{CONTACT_INFO.email}</div>
                 </div>
               </a>
-              <a
-                href={CONTACT_INFO.chat.url}
-                className="flex items-center gap-3 text-gray-300 hover:text-white transition-colors group"
-              >
+              <CalendlyPopupLink className="flex items-center gap-3 text-gray-300 hover:text-white transition-colors group">
                 <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-blue-600 transition-colors">
                   <MessageCircle className="h-5 w-5" />
                 </div>
@@ -63,7 +61,7 @@ export default function Footer() {
                   <div className="text-xs text-gray-400">{CONTACT_INFO.chat.label}</div>
                   <div className="font-semibold text-sm">Start a Conversation</div>
                 </div>
-              </a>
+              </CalendlyPopupLink>
               <a
                 href={CONTACT_INFO.website.url}
                 target="_blank"
@@ -129,10 +127,10 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/request-info" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
+                <CalendlyPopupLink className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
                   <Info className="h-4 w-4 group-hover:text-blue-400 transition-colors" />
                   <span>Request Info</span>
-                </Link>
+                </CalendlyPopupLink>
               </li>
               <li>
                 <Link href="/buy-with-agent" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
@@ -147,10 +145,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/book-tour" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
+                <CalendlyPopupLink
+                  event="showing"
+                  className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group"
+                >
                   <Calendar className="h-4 w-4 group-hover:text-blue-400 transition-colors" />
                   <span>Book Tour</span>
-                </Link>
+                </CalendlyPopupLink>
               </li>
               <li>
                 <Link href="/homes-for-sale" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
@@ -263,10 +264,10 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
+                <CalendlyPopupLink className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
                   <Mail className="h-4 w-4 group-hover:text-blue-400 transition-colors" />
                   <span>Contact</span>
-                </Link>
+                </CalendlyPopupLink>
               </li>
             </ul>
             <div className="pt-6 border-t border-gray-800">
@@ -346,12 +347,9 @@ export default function Footer() {
                   {CONTACT_INFO.businessHours.display} daily · Call or message
                 </span>
               </div>
-              <Link
-                href="/request-info"
-                className="inline-flex items-center gap-2 bg-brass px-5 py-2 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-ink"
-              >
+              <CalendlyPopupLink className="inline-flex items-center gap-2 bg-brass px-5 py-2 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-ink">
                 Let&apos;s talk Silverstone →
-              </Link>
+              </CalendlyPopupLink>
             </div>
           </div>
         </div>

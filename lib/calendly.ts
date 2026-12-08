@@ -46,8 +46,15 @@ export function calendlyEventForPath(pathname: string): string {
  * Calendly URL for the page's intent with UTM tags. utm_source is the bare
  * domain so the Calendly → FUB Worker can map the booking to this site.
  */
-export function calendlyUrlFor(pathname: string, medium: string): string {
-  const url = new URL(calendlyEventForPath(pathname))
+export type CalendlyEventKey = keyof typeof CALENDLY_EVENTS
+
+export function calendlyUrlFor(
+  pathname: string,
+  medium: string,
+  event?: CalendlyEventKey,
+): string {
+  const base = event ? CALENDLY_EVENTS[event] : calendlyEventForPath(pathname)
+  const url = new URL(base)
   url.searchParams.set('hide_gdpr_banner', '1')
   url.searchParams.set('utm_source', 'silverstoneranchhomes.com')
   url.searchParams.set('utm_medium', medium)

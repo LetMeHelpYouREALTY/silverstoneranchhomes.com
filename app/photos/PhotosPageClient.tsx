@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { propertyPhotos } from '@/lib/property-photos'
 import { SectionHeading } from '@/components/SectionHeading'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 const photoCollections = [
   {
@@ -172,18 +173,12 @@ export default function PhotosPageClient() {
           Pair these visuals with private tours to understand how homes live throughout the day. Dr. Duffy coordinates sunrise and sunset showings, HOA briefings, and vendor introductions to help you visualize life inside Silverstone Ranch.
         </p>
         <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
-          <Link
-            href="/book-tour"
-            className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl"
-          >
+          <CalendlyPopupLink event="showing" className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl">
             Schedule Private Tours
-          </Link>
-          <Link
-            href="/request-info"
-            className="inline-block px-6 py-3 bg-white text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-all"
-          >
+          </CalendlyPopupLink>
+          <CalendlyPopupLink className="inline-block px-6 py-3 bg-white text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-all">
             Request Community Information
-          </Link>
+          </CalendlyPopupLink>
           <a
             href={`mailto:${CONTACT_INFO.email}`}
             className="inline-block px-6 py-3 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 transition-all"

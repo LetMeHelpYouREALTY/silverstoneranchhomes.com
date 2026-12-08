@@ -12,6 +12,7 @@ import { MARKET_SNAPSHOT, ASSIGNED_SCHOOLS } from '@/lib/market-data'
 import { HomesForSaleScheduling } from '@/components/HomesForSaleScheduling'
 import { MediaImage } from '@/components/MediaImage'
 import { SectionHeading } from '@/components/SectionHeading'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
   title: 'Silverstone Ranch Homes for Sale | 89131 Listings',
@@ -126,12 +127,9 @@ export default async function HomesForSalePage() {
                 Updated hourly from the RealScout MLS feed · ZIP 89131 &amp; 89143
               </p>
             </div>
-            <Link
-              href="/book-tour"
-              className="inline-flex shrink-0 items-center justify-center rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-            >
+            <CalendlyPopupLink event="showing" className="inline-flex shrink-0 items-center justify-center rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
               Book a private tour
-            </Link>
+            </CalendlyPopupLink>
           </div>
           <SilverstoneListingCards listings={liveListings} />
         </section>
@@ -218,18 +216,12 @@ export default async function HomesForSalePage() {
                   >
                     View Photos
                   </Link>
-                  <Link
-                    href="/request-info"
-                    className="flex-1 md:flex-none px-6 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-lg hover:bg-blue-50 transition-all font-semibold text-center"
-                  >
+                  <CalendlyPopupLink className="flex-1 md:flex-none px-6 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-lg hover:bg-blue-50 transition-all font-semibold text-center">
                     Request Info
-                  </Link>
-                  <Link
-                    href="/book-tour"
-                    className="flex-1 md:flex-none px-6 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-lg hover:bg-blue-50 transition-all font-semibold text-center"
-                  >
+                  </CalendlyPopupLink>
+                  <CalendlyPopupLink event="showing" className="flex-1 md:flex-none px-6 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-lg hover:bg-blue-50 transition-all font-semibold text-center">
                     Book Tour
-                  </Link>
+                  </CalendlyPopupLink>
                 </div>
               </div>
             </div>
@@ -383,12 +375,9 @@ export default async function HomesForSalePage() {
             >
               Call {CONTACT_INFO.phone.display}
             </a>
-            <Link
-              href="/request-info"
-              className="px-8 py-3 bg-blue-500 text-white border-2 border-white rounded-lg hover:bg-blue-400 transition-all font-semibold"
-            >
+            <CalendlyPopupLink className="px-8 py-3 bg-blue-500 text-white border-2 border-white rounded-lg hover:bg-blue-400 transition-all font-semibold">
               Request Information
-            </Link>
+            </CalendlyPopupLink>
           </div>
         </div>
 

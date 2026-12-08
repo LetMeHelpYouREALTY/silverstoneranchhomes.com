@@ -1,4 +1,5 @@
 import { Phone, Mail, ExternalLink } from 'lucide-react'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import { SectionHeading } from '@/components/SectionHeading'
 import { CONTACT_INFO } from '@/lib/contact-info'
 
@@ -112,12 +113,12 @@ export default function AgentProfile() {
                 Schedule your private showing today and let&apos;s discuss making this stunning 
                 Silverstone Ranch home yours.
               </h4>
-              <a
-                href="/book-tour"
+              <CalendlyPopupLink
+                event="showing"
                 className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
               >
                 Book Your Tour
-              </a>
+              </CalendlyPopupLink>
             </div>
           </div>
         </div>

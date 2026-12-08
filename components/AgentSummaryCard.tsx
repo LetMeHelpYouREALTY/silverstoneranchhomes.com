@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Mail, Phone, Award } from 'lucide-react'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import { CONTACT_INFO } from '@/lib/contact-info'
 
 export default function AgentSummaryCard() {
@@ -50,12 +51,12 @@ export default function AgentSummaryCard() {
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link
-          href="/book-tour"
+        <CalendlyPopupLink
+          event="showing"
           className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
         >
           Book a Tour
-        </Link>
+        </CalendlyPopupLink>
         <Link
           href="/agent"
           className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"

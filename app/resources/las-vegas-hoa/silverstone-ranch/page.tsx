@@ -22,6 +22,7 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { buildAction, buildFaqSchema, buildServiceSchema, buildWebPageSchema } from '@/lib/seo'
 import { absoluteMediaUrl } from '@/lib/media'
 import { MediaImage } from '@/components/MediaImage'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 const canonicalPath = '/resources/las-vegas-hoa/silverstone-ranch'
 const canonicalUrl = `${CONTACT_INFO.website.base}${canonicalPath}`
@@ -115,7 +116,7 @@ export default function SilverstoneRanchHoaPage() {
       buildAction({
         type: 'ContactAction',
         name: 'Request HOA Packet',
-        target: `${CONTACT_INFO.website.base}/request-info`,
+        target: CONTACT_INFO.chat.url,
       }),
       buildAction({
         type: 'ContactAction',
@@ -297,10 +298,10 @@ export default function SilverstoneRanchHoaPage() {
                 or delayed closings.
               </p>
             </div>
-            <Link href="/request-info" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-500 px-4 py-2 font-semibold text-white shadow transition hover:bg-blue-600 sm:mt-0">
+            <CalendlyPopupLink className="mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-500 px-4 py-2 font-semibold text-white shadow transition hover:bg-blue-600 sm:mt-0">
               Request Updated Fee Sheet
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </CalendlyPopupLink>
           </div>
         </section>
 
@@ -361,10 +362,10 @@ export default function SilverstoneRanchHoaPage() {
                 <strong>Tip:</strong> Solar installations are approved when panels are flush-mounted and conduit is fully
                 concealed. Submit paint chips and roofing schematics with your application for faster turnaround.
               </p>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-blue-600 transition hover:text-blue-700">
+              <CalendlyPopupLink className="inline-flex items-center gap-2 text-blue-600 transition hover:text-blue-700">
                 Need a preferred contractor introduction? Contact Dr. Duffy now
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </CalendlyPopupLink>
             </div>
           </div>
         </section>
@@ -379,13 +380,10 @@ export default function SilverstoneRanchHoaPage() {
                 the HOA and verifies receipt with the buyer.
               </p>
             </div>
-            <Link
-              href="/book-tour"
-              className="inline-flex items-center gap-2 rounded-full border border-blue-200 px-5 py-2 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50"
-            >
+            <CalendlyPopupLink event="showing" className="inline-flex items-center gap-2 rounded-full border border-blue-200 px-5 py-2 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50">
               Meet for HOA Strategy Session
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </CalendlyPopupLink>
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -632,13 +630,10 @@ export default function SilverstoneRanchHoaPage() {
                 Request a Home Valuation
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/60 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/10"
-              >
+              <CalendlyPopupLink className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/60 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/10">
                 Ask a Silverstone HOA Question
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
-              </Link>
+              </CalendlyPopupLink>
             </div>
           </div>
         </section>

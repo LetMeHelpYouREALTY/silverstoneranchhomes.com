@@ -6,6 +6,7 @@ import { buildPageTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
 import { SectionHeading } from '@/components/SectionHeading'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
   title: 'Area Insight | Market & Lifestyle Intel',
@@ -287,18 +288,12 @@ export default function AreaInsightPage() {
               >
                 Get a Data-Backed Valuation
               </Link>
-              <Link
-                href="/request-info"
-                className="inline-flex items-center justify-center rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
+              <CalendlyPopupLink className="inline-flex items-center justify-center rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
                 Download the Full Market Toolkit
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
+              </CalendlyPopupLink>
+              <CalendlyPopupLink className="inline-flex items-center justify-center rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
                 Speak with Dr. Duffy Today
-              </Link>
+              </CalendlyPopupLink>
             </div>
           </div>
         </section>

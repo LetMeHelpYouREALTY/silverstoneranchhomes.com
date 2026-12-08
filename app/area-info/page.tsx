@@ -6,6 +6,7 @@ import { buildPageTitle, withShareImage } from '@/lib/metadata'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { SectionHeading } from '@/components/SectionHeading'
 import { buildFaqSchema, buildWebPageSchema } from '@/lib/seo'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 
 export const metadata: Metadata = {
   title: 'Area Information | Neighborhood Highlights',
@@ -425,18 +426,12 @@ export default function AreaInfoPage() {
             >
               Download the Buyer Checklist
             </Link>
-            <Link
-              href="/request-info"
-              className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"
-            >
+            <CalendlyPopupLink className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition">
               Request a Strategy Session
-            </Link>
-            <Link
-              href="/book-tour"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"
-            >
+            </CalendlyPopupLink>
+            <CalendlyPopupLink event="showing" className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
               Schedule a Community Tour
-            </Link>
+            </CalendlyPopupLink>
           </div>
         </section>
 
@@ -547,12 +542,9 @@ export default function AreaInfoPage() {
             listing previews tailored to your goals.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Link
-              href="/request-info"
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
-            >
+            <CalendlyPopupLink className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 transition">
               Start the Conversation
-            </Link>
+            </CalendlyPopupLink>
             <Link
               href="/buy-with-agent"
               className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition"

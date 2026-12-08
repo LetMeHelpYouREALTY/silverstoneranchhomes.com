@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { buildPageTitle, seoAbsoluteTitle, withShareImage } from '@/lib/metadata'
@@ -46,7 +47,6 @@ const quickLinks = [
   { href: '/description', label: 'Neighborhood profiles & property description' },
   { href: '/homes-for-sale', label: 'Homes for sale' },
   { href: '/area-info', label: 'Area info & service map' },
-  { href: '/contact', label: 'Contact & tours' },
 ] as const
 
 export default async function NeighborhoodPage({ params }: PageProps) {
@@ -151,6 +151,11 @@ export default async function NeighborhoodPage({ params }: PageProps) {
                 </Link>
               </li>
             ))}
+            <li>
+              <CalendlyPopupLink event="showing" className="text-blue-600 hover:text-blue-800 font-medium">
+                Contact & tours →
+              </CalendlyPopupLink>
+            </li>
           </ul>
         </div>
 

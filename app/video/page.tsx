@@ -8,6 +8,7 @@ import { VIDEO_FAQS } from '@/lib/hyperlocal-faqs'
 import { buildFaqSchema, buildVideoObjectSchema, buildWebPageSchema } from '@/lib/seo'
 import { absoluteMediaUrl } from '@/lib/media'
 import { SectionHeading } from '@/components/SectionHeading'
+import { CalendlyPopupLink } from '@/components/calendly/CalendlyPopupLink'
 import {
   hasWatchableVideo,
   YOUTUBE_EMBED_URL,
@@ -122,12 +123,9 @@ export default function VideoPage() {
                 ? 'Ready for a live walk-through of interiors, outdoor living, and guard-gate access? Schedule with Dr. Jan Duffy.'
                 : 'Dr. Jan Duffy coordinates live virtual tours and private on-site showings for Silverstone Ranch buyers relocating to ZIP 89131.'}
             </p>
-            <Link
-              href="/book-tour"
-              className="inline-block rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-xl"
-            >
+            <CalendlyPopupLink event="showing" className="inline-block rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-xl">
               Schedule a Live Virtual Tour
-            </Link>
+            </CalendlyPopupLink>
           </div>
         </div>
 
@@ -164,18 +162,12 @@ export default function VideoPage() {
             neighborhoods, parks, and residences with Dr. Jan Duffy.
           </p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Link
-              href="/book-tour"
-              className="rounded-lg bg-white px-8 py-3 font-semibold text-blue-600 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-xl"
-            >
+            <CalendlyPopupLink event="showing" className="rounded-lg bg-white px-8 py-3 font-semibold text-blue-600 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-xl">
               Book an In-Person Tour
-            </Link>
-            <Link
-              href="/request-info"
-              className="rounded-lg border-2 border-white bg-blue-500 px-8 py-3 font-semibold text-white transition-all hover:bg-blue-400"
-            >
+            </CalendlyPopupLink>
+            <CalendlyPopupLink className="rounded-lg border-2 border-white bg-blue-500 px-8 py-3 font-semibold text-white transition-all hover:bg-blue-400">
               Request More Information
-            </Link>
+            </CalendlyPopupLink>
           </div>
         </div>
 
