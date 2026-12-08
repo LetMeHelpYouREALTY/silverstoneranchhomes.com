@@ -54,7 +54,7 @@ export function SilverstoneServicesSection({
                 </ul>
                 <Link
                   href={service.href}
-                  className="inline-flex items-center text-sm font-semibold uppercase tracking-[0.14em] text-brass hover:text-ink"
+                  className="inline-flex items-center text-sm font-semibold uppercase tracking-[0.14em] text-ink underline decoration-brass/50 underline-offset-4 hover:text-sage"
                 >
                   {service.cta}
                 </Link>

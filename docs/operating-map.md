@@ -19,9 +19,9 @@ Updated: 2026-12-08 (PT)
 ### swarm-audit-2026-12-08
 - **Objective:** Parallel coverage of remaining gaps (PSI verify, enclave copy, images, schema, PR conflict)
 - **Owning session:** this agent orchestrating Task workers
-- **Current state:** in progress
-- **Blockers:** none
+- **Current state:** done — see `docs/swarm-report-2026-12-08.md`
+- **Blockers:** merge of #25/#26 needs explicit user yes
 
 ## Done
 
-- (none archived this session yet)
+- swarm-audit-2026-12-08 — 5/5 workers returned; copy + contrast fixes shipped on PR #26
