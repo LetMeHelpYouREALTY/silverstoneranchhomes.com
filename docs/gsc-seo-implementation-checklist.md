@@ -2,7 +2,7 @@
 
 Source: `silverstoneranchhomes.com-Performance-on-Search-2026-12-08.xlsx` (last 3 months Web) + PageSpeed desktop report.
 
-Done predicate: every **Key** row is Implemented. Re-run GSC in 2–4 weeks to measure CTR.
+Done predicate: every **Key** and **Suggest** row is Implemented (or Explicitly declined with reason).
 
 | Priority | Item | Status |
 | --- | --- | --- |
@@ -25,6 +25,6 @@ Done predicate: every **Key** row is Implemented. Re-run GSC in 2–4 weeks to m
 | Key | `/sell-with-agent` SERP (pos ~10.6, 0 clicks) | Implemented |
 | Key | `/request-info` SERP (still indexed; CTAs → Calendly) | Implemented |
 | Key | Footer brass/gray contrast on ink (PSI a11y) | Implemented |
-| Suggest | Defer GTM / Ads / Meta pixel until interaction | Deferred (tracking risk) |
-| Suggest | Neighborhood SERPs (Somerset, Tuscany, etc.) | Deferred |
+| Suggest | Defer GTM / Ads / Meta / FUB until interaction or idle | Implemented |
+| Suggest | Neighborhood SERPs (all 11 enclaves) | Implemented |
 | Suggest | Do not rank for property-management services | Intent FAQ only |

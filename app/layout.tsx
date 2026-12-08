@@ -1,10 +1,10 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
-import Script from 'next/script'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
+import { DeferredMarketingScripts } from '@/components/DeferredMarketingScripts'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 import { RealscoutOfficeListingsWrapper } from '@/components/RealscoutOfficeListingsWrapper'
 import { CalendlyBadge } from '@/components/calendly/CalendlyBadge'
@@ -13,7 +13,6 @@ import { GbpLocalBar } from '@/components/GbpLocalBar'
 import { RouteHeadingBanner } from '@/components/RouteHeadingBanner'
 import { CONTACT_INFO } from '@/lib/contact-info'
 import { absoluteMediaUrl } from '@/lib/media'
-import { GA_MEASUREMENT_ID } from '@/lib/analytics'
 import {
   buildBrokerageSchema,
   buildBusinessEntitySchema,
@@ -104,7 +103,6 @@ export default function RootLayout({
         {/* Preconnect to critical third-party origins - must be early in head */}
         <link rel="preconnect" href="https://em.realscout.com" />
         <link rel="dns-prefetch" href="https://em.realscout.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://assets.calendly.com" />
         <link rel="dns-prefetch" href="https://calendly.com" />
@@ -125,64 +123,12 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_GSC_VERIFICATION ? (
           <meta name="google-site-verification" content={process.env.NEXT_PUBLIC_GSC_VERIFICATION} />
         ) : null}
-        {/* Defer Google Tag Manager to after page becomes interactive */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script
-          id="ga-init"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });
-            `,
-          }}
-        />
         {/* Calendly CSS/JS load on demand via lib/calendly-utils (badge, popup, or inline). */}
       </head>
       <body className="font-sans antialiased">
         <Suspense fallback={null}>
           <GoogleAnalytics />
         </Suspense>
-                {/* Google Tag */}
-        {process.env.NEXT_PUBLIC_GOOGLE_TAG_ID && (
-          <>
-            <Script
-              id="google-tag"
-              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_TAG_ID}`}
-              strategy="lazyOnload"
-            />
-            <Script id="google-tag-config" strategy="lazyOnload">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_TAG_ID}');
-              `}
-            </Script>
-          </>
-        )}
-        {/* Facebook Pixel — deferred to cut mobile TBT */}
-        {process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID && (
-          <Script id="facebook-pixel" strategy="lazyOnload">
-            {`
-              !function(f,b,e,v,n,t,s)
-              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-              n.queue=[];t=b.createElement(e);t.async=!0;
-              t.src=v;s=b.getElementsByTagName(e)[0];
-              s.parentNode.insertBefore(t,s)}(window, document,'script',
-              'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '${process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID}');
-              fbq('track', 'PageView');
-            `}
-          </Script>
-        )}
         <Header />
         <GbpLocalBar />
         <RouteHeadingBanner />
@@ -192,18 +138,7 @@ export default function RootLayout({
         <CalendlySchedulingSection />
         <CalendlyBadge />
         <Footer />
-        <Script src="/ads-conversions.js" strategy="lazyOnload" />
-
-        {/* Follow Up Boss pixel — deferred; iframe title is owned by widgetbe */}
-        <Script id="fub-widget-tracker" strategy="lazyOnload">{`
-if(location.hostname.slice(-11)!==".vercel.app"&&location.hostname!=="localhost"){(function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
-{(w[g].q=w[g].q||[]).push(arguments);}),(w[g].ds=1*new Date());(e="script"),
-(t=d.createElement(e)),(e=d.getElementsByTagName(e)[0]);t.async=1;t.src=i;
-e.parentNode.insertBefore(t,e);})
-(window,"https://widgetbe.com/agent",document,"widgetTracker");
-window.widgetTracker("create", "WT-XQHVYQWW");
-window.widgetTracker("send", "pageview");}
-        `}</Script>
+        <DeferredMarketingScripts />
 </body>
     </html>
   )

@@ -42,10 +42,10 @@ export type NeighborhoodPageContent = {
 const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   pinehurst: {
     slug: 'pinehurst',
-    titleSegment: 'Pinehurst Townhomes',
+    titleSegment: 'Pinehurst Townhomes for Sale',
     metaDescription:
-      'Pinehurst at Silverstone Ranch: gated townhome villas near Centennial Hills, Northwest Las Vegas. Lock-and-leave living, HOA-managed maintenance, and local expertise from Dr. Jan Duffy.',
-    h1: 'Pinehurst | Silverstone Ranch Townhome Villas',
+      'Pinehurst townhomes in Silverstone Ranch Las Vegas 89131—gated lock-and-leave villas, HOA maintenance, and tours with Dr. Jan Duffy REALTOR®.',
+    h1: 'Pinehurst Townhomes | Silverstone Ranch Las Vegas',
     intro:
       'Pinehurst blends lock-and-leave convenience with Silverstone Ranch charm. This gated enclave sits along the former golf corridors in Northwest Las Vegas—ideal for buyers who want low-maintenance living without leaving the master plan.',
     sections: [
@@ -90,10 +90,10 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   'the-palms': {
     slug: 'the-palms',
-    titleSegment: 'The Palms Estates',
+    titleSegment: 'The Palms Homes for Sale',
     metaDescription:
-      'The Palms at Silverstone Ranch: guard-gated estate homes in Northwest Las Vegas. Privacy, larger lots, and community park access—buyer and seller guidance from Dr. Jan Duffy.',
-    h1: 'The Palms | Guard-Gated Silverstone Ranch Estates',
+      'The Palms homes in Silverstone Ranch Las Vegas 89131—guard-gated estates, larger lots, park access. Buyer and seller help from Dr. Jan Duffy REALTOR®.',
+    h1: 'The Palms Homes | Guard-Gated Silverstone Ranch Las Vegas',
     intro:
       'The Palms anchors the Silverstone Ranch guard-gated core with estate-style homes, privacy-oriented landscaping, and a short walk to the community park. It is a strong match for buyers who want presence and curb appeal within the master plan.',
     sections: [
@@ -138,10 +138,10 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   tuscany: {
     slug: 'tuscany',
-    titleSegment: 'Tuscany & The Cottages',
+    titleSegment: 'Tuscany Homes for Sale',
     metaDescription:
-      'Tuscany & The Cottages at Silverstone Ranch: gated Northwest Las Vegas homes with community green space and front-yard maintenance options—tours and local insight from Dr. Jan Duffy.',
-    h1: 'Tuscany & The Cottages | Silverstone Ranch',
+      'Tuscany & The Cottages homes in Silverstone Ranch Las Vegas 89131—gated streets, greens, front-yard maintenance options. Tours with Dr. Jan Duffy REALTOR®.',
+    h1: 'Tuscany Homes | Silverstone Ranch Las Vegas',
     intro:
       'Tuscany & The Cottages delivers gated streets, front-yard maintenance in many pockets, and flexible floor plans within Silverstone Ranch. Pocket greens and community gathering spaces reinforce a neighborhood feel while keeping you inside the master plan’s amenities.',
     sections: [
@@ -186,10 +186,10 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   silverlake: {
     slug: 'silverlake',
-    titleSegment: 'Silverlake | Gated Homes',
+    titleSegment: 'Silverlake Homes for Sale',
     metaDescription:
-      'Silverlake at Silverstone Ranch: gated single-family homes in Northwest Las Vegas 89131. Privacy, estate lots, and buyer/seller guidance from Dr. Jan Duffy REALTOR®.',
-    h1: 'Silverlake | Gated Silverstone Ranch Homes',
+      'Silverlake homes in Silverstone Ranch Las Vegas 89131—gated single-family streets, estate lots, and buyer/seller guidance from Dr. Jan Duffy REALTOR®.',
+    h1: 'Silverlake Homes | Silverstone Ranch Las Vegas',
     intro:
       'Silverlake is a gated enclave within Silverstone Ranch (not guard-gated—that distinction belongs to The Palms). Single-story homes from roughly 2,025–2,825 sq ft sit on quarter-acre lots with desert landscaping and trail access.',
     sections: [
@@ -234,17 +234,17 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   eastpoint: {
     slug: 'eastpoint',
-    titleSegment: 'Eastpoint | Silverstone Ranch Village',
+    titleSegment: 'Eastpoint Homes for Sale',
     metaDescription:
-      'Eastpoint at Silverstone Ranch: non-gated Northwest Las Vegas homes in 89131. Master-plan amenities and REALTOR® guidance from Dr. Jan Duffy.',
-    h1: 'Eastpoint | Silverstone Ranch Village Homes',
+      'Eastpoint homes in Silverstone Ranch Las Vegas 89131—non-gated village living, master-plan amenities, tours with Dr. Jan Duffy REALTOR®.',
+    h1: 'Eastpoint Homes | Silverstone Ranch Las Vegas',
     intro:
       'Eastpoint offers non-gated single-family living inside the Silverstone Ranch master plan—ideal for buyers who want community amenities and CCSD school access without guard-gate logistics.',
     sections: [
       {
         heading: 'Homes & lifestyle',
         body:
-          'Eastpoint includes a mix of one- and two-story Pulte floor plans with desert landscaping and proximity to the six-acre community park. Families appreciate walkable connections to trails and quick drives to Centennial Hills retail.',
+          'Eastpoint includes a mix of one- and two-story Pulte floor plans with desert landscaping and proximity to the six-acre community park. Buyers often weigh walkable trail connections and short drives to Centennial Hills retail.',
       },
       {
         heading: 'HOA & value proposition',
@@ -282,10 +282,10 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   amberly: {
     slug: 'amberly',
-    titleSegment: 'Amberly | Gated Silverstone Enclave',
+    titleSegment: 'Amberly Homes for Sale',
     metaDescription:
-      'Amberly at Silverstone Ranch: gated Northwest Las Vegas homes in 89131. Privacy, community amenities, and expert buyer/seller representation from Dr. Jan Duffy.',
-    h1: 'Amberly | Gated Silverstone Ranch Enclave',
+      'Amberly homes in Silverstone Ranch Las Vegas 89131—gated enclave streets, community amenities, buyer/seller representation from Dr. Jan Duffy REALTOR®.',
+    h1: 'Amberly Homes | Silverstone Ranch Las Vegas',
     intro:
       'Amberly is a gated village within Silverstone Ranch, popular with buyers seeking controlled access, cohesive streetscapes, and proximity to Centennial Hills services without leaving the master plan.',
     sections: [
@@ -330,10 +330,10 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   windermere: {
     slug: 'windermere',
-    titleSegment: 'Windermere | Gated Townhomes',
+    titleSegment: 'Windermere Townhomes for Sale',
     metaDescription:
-      'Windermere at Silverstone Ranch: gated townhome community in Las Vegas 89131. Lock-and-leave living—buyer and seller guidance from Dr. Jan Duffy REALTOR®.',
-    h1: 'Windermere | Gated Silverstone Ranch Townhomes',
+      'Windermere townhomes in Silverstone Ranch Las Vegas 89131—gated lock-and-leave living. Confirm 2026 HOA dues; tours with Dr. Jan Duffy REALTOR®.',
+    h1: 'Windermere Townhomes | Silverstone Ranch Las Vegas',
     intro:
       'Windermere is a gated townhome enclave within Silverstone Ranch. Note: 2026 HOA dues increases may affect Windermere owners—verify the latest budget before you offer. Compare with Pinehurst for similar lock-and-leave footprints.',
     sections: [
@@ -378,10 +378,10 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   greenfield: {
     slug: 'greenfield',
-    titleSegment: 'Greenfield | Silverstone Village',
+    titleSegment: 'Greenfield Homes for Sale',
     metaDescription:
-      'Greenfield at Silverstone Ranch: non-gated Northwest Las Vegas homes in 89131. Master-plan amenities and REALTOR® services from Dr. Jan Duffy.',
-    h1: 'Greenfield | Non-Gated Silverstone Ranch Homes',
+      'Greenfield homes in Silverstone Ranch Las Vegas 89131—non-gated village living, parks and trails, REALTOR® help from Dr. Jan Duffy.',
+    h1: 'Greenfield Homes | Silverstone Ranch Las Vegas',
     intro:
       'Greenfield delivers approachable single-family living inside the Silverstone Ranch master plan without guard-gate fees—ideal for buyers who prioritize value, guest access, and proximity to parks and trails.',
     sections: [
@@ -426,10 +426,10 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   parkfield: {
     slug: 'parkfield',
-    titleSegment: 'Parkfield | Silverstone Ranch',
+    titleSegment: 'Parkfield Homes for Sale',
     metaDescription:
-      'Parkfield at Silverstone Ranch: non-gated Las Vegas 89131 homes near community parks and trails. Buyer and seller guidance from Dr. Jan Duffy REALTOR®.',
-    h1: 'Parkfield | Silverstone Ranch Village Homes',
+      'Parkfield homes in Silverstone Ranch Las Vegas 89131—non-gated streets near parks and trails. Buyer and seller guidance from Dr. Jan Duffy REALTOR®.',
+    h1: 'Parkfield Homes | Silverstone Ranch Las Vegas',
     intro:
       'Parkfield sits within the Silverstone Ranch master plan with convenient access to the central park, playground, and trail network—making it a strong choice for buyers who want community amenities without guard-gate logistics.',
     sections: [
@@ -474,12 +474,12 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   somerset: {
     slug: 'somerset',
-    titleSegment: 'Somerset | Silverstone Village',
+    titleSegment: 'Somerset Homes for Sale',
     metaDescription:
-      'Somerset at Silverstone Ranch: non-gated Las Vegas 89131 homes with $200/mo total HOA. Value-focused village living—REALTOR® guidance from Dr. Jan Duffy.',
-    h1: 'Somerset | Non-Gated Silverstone Ranch Homes',
+      'Somerset homes in Silverstone Ranch Las Vegas 89131—non-gated village, about $200/mo total HOA. Value-focused living with Dr. Jan Duffy REALTOR®.',
+    h1: 'Somerset Homes | Silverstone Ranch Las Vegas',
     intro:
-      'Somerset shares the non-gated village tier with Eastpoint and Greenfield—$200/mo total HOA ($158 master + $42 sub) covering arterial landscaping, park upkeep, and community security patrol. Homes typically range from 1,559 to 3,448 sq ft.',
+      'Somerset shares the non-gated village tier with Eastpoint and Greenfield—$200/mo total HOA ($158 master + $42 sub) covering arterial landscaping, park upkeep, and association patrol. Homes typically range from 1,559 to 3,448 sq ft.',
     sections: [
       {
         heading: 'Homes & value proposition',
@@ -522,10 +522,10 @@ const neighborhoodPages: Record<NeighborhoodSlug, NeighborhoodPageContent> = {
   },
   clairbrook: {
     slug: 'clairbrook',
-    titleSegment: 'Clairbrook | Silverstone Ranch',
+    titleSegment: 'Clairbrook Homes for Sale',
     metaDescription:
-      'Clairbrook at Silverstone Ranch: non-gated Northwest Las Vegas 89131 homes. Master-plan amenities at $200/mo HOA—tours from Dr. Jan Duffy REALTOR®.',
-    h1: 'Clairbrook | Silverstone Ranch Village Homes',
+      'Clairbrook homes in Silverstone Ranch Las Vegas 89131—non-gated village living, about $200/mo HOA, tours with Dr. Jan Duffy REALTOR®.',
+    h1: 'Clairbrook Homes | Silverstone Ranch Las Vegas',
     intro:
       'Clairbrook completes the non-gated village roster alongside Amberly and Parkfield. Like other non-gated enclaves, Clairbrook homeowners pay $200/mo total HOA with access to the six-acre central park and trail network.',
     sections: [

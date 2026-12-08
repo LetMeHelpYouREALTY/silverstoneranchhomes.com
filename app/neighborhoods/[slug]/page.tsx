@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   const path = `/neighborhoods/${content.slug}`
   return {
-    title: seoAbsoluteTitle(`${content.titleSegment} | Silverstone Ranch 89131`),
+    title: seoAbsoluteTitle(`${content.titleSegment} | Silverstone Ranch Las Vegas`),
     description: content.metaDescription,
     alternates: {
       canonical: path,
@@ -84,7 +84,7 @@ export default async function NeighborhoodPage({ params }: PageProps) {
       buildAction({
         type: 'ScheduleAction',
         name: `Tour ${displayName}`,
-        target: `${CONTACT_INFO.website.base}/book-tour`,
+        target: CONTACT_INFO.chat.url,
       }),
     ],
   })
@@ -118,7 +118,7 @@ export default async function NeighborhoodPage({ params }: PageProps) {
 
         <header className="mb-10">
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">{content.h1}</h1>
-          <p className="text-lg text-gray-700 leading-relaxed">{content.intro}</p>
+          <p className="speakable-answer text-lg text-gray-700 leading-relaxed">{content.intro}</p>
         </header>
 
         <ul className="mb-10 flex flex-wrap gap-2">
