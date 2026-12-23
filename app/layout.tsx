@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { SeoJsonLd } from '@/components/SeoJsonLd'
@@ -139,8 +140,8 @@ export default function RootLayout({
         <CalendlyBadge />
         <Footer />
         <DeferredMarketingScripts />
-</body>
+        <Analytics />
+      </body>
     </html>
   )
 }
-
